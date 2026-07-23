@@ -1,0 +1,150 @@
+import {
+  useTensorflowModel,
+  type TensorflowModelDelegate,
+} from "react-native-fast-tflite";
+import { useSharedValue } from "react-native-reanimated";
+import {
+  useCameraDevice,
+  useCameraPermission,
+  useFrameOutput,
+} from "react-native-vision-camera";
+import { useResizer } from "react-native-vision-camera-resizer";
+import { runOnJS } from "react-native-worklets";
+
+import {
+  INFERENCE_INTERVAL_MS,
+  prepareModelInput,
+  processModelOutput,
+  type DetectionBox,
+} from "@Services/recognitionService";
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+export function usePokemonRecognition() {
+  const { hasPermission, requestPermission, canRequestPermission } =
+    useCameraPermission();
+  const device = useCameraDevice("back");
+  const delegates = useMemo<TensorflowModelDelegate[]>(() => [], []);
+
+  const plugin = useTensorflowModel(
+    require("@Assets/model/pokedex.tflite"),
+    delegates,
+  );
+  const model = plugin.state === "loaded" ? plugin.model : undefined;
+
+  const inputShape = model?.inputs[0]?.shape ?? [1, 640, 640, 3];
+  const outputShape = model?.outputs[0]?.shape ?? [1, 9, 8400];
+  const inputSize = inputShape[1] ?? 640;
+  const inputElements = inputShape.reduce((total, dim) => total * dim, 1);
+
+  const modelInfo =
+    model == null
+      ? ""
+      : `YOLO in [${inputShape.join(",")}] -> out [${outputShape.join(",")}]`;
+
+  const [detections, setDetections] = useState<DetectionBox[]>([]);
+  const [statusText, setStatusText] = useState("Procurando Pokémon...");
+  const [debugInfo, setDebugInfo] = useState("");
+  const lastInferenceAt = useSharedValue(0);
+
+  const { resizer } = useResizer({
+    width: inputSize,
+    height: inputSize,
+    channelOrder: "rgb",
+    dataType: "float32",
+    scaleMode: "contain",
+    pixelLayout: "interleaved",
+  });
+
+  useEffect(() => {
+    if (!hasPermission) {
+      requestPermission();
+    }
+  }, [hasPermission, requestPermission]);
+
+  const updateDetections = useCallback(
+    (items: DetectionBox[], status: string, debug = "") => {
+      setDetections(items);
+      setStatusText(status);
+      setDebugInfo(debug);
+    },
+    [],
+  );
+
+  const frameOutput = useFrameOutput({
+    pixelFormat: "yuv",
+    dropFramesWhileBusy: true,
+    onFrame(frame) {
+      "worklet";
+      if (model == null || resizer == null) {
+        frame.dispose();
+        return;
+      }
+
+      const now = Date.now();
+      if (now - lastInferenceAt.value < INFERENCE_INTERVAL_MS) {
+        frame.dispose();
+        return;
+      }
+      lastInferenceAt.value = now;
+
+      try {
+        const resized = resizer.resize(frame);
+        try {
+          const buffer = resized.getPixelBuffer();
+          const inputBuffer = prepareModelInput(buffer, inputElements);
+          const outputs = model.runSync([inputBuffer]);
+          const output = new Float32Array(outputs[0]);
+          const result = processModelOutput({
+            output,
+            outputShape,
+            frameW: frame.width,
+            frameH: frame.height,
+            inputSize,
+          });
+
+          if (result == null) {
+            runOnJS(updateDetections)(
+              [],
+              "Formato de saída inválido",
+              modelInfo,
+            );
+            return;
+          }
+
+          const debug =
+            result.debug.length > 0
+              ? result.debug
+              : `${result.status} | ${modelInfo}`;
+          runOnJS(updateDetections)(
+            result.detections,
+            result.status,
+            result.status === "Saída YOLO inválida" ? modelInfo : debug,
+          );
+        } finally {
+          resized.dispose();
+        }
+      } catch (error) {
+        runOnJS(updateDetections)(
+          [],
+          "Erro na inferência",
+          `${modelInfo} | ${String(error)}`,
+        );
+      } finally {
+        frame.dispose();
+      }
+    },
+  });
+
+  return {
+    canRequestPermission,
+    debugInfo,
+    detections,
+    device,
+    frameOutput,
+    hasPermission,
+    modelInfo,
+    plugin,
+    requestPermission,
+    statusText,
+  };
+}
