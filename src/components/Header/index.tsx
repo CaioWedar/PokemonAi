@@ -56,7 +56,7 @@ const Header = () => {
       {showBackButton ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Voltar"
+          accessibilityLabel="Go back"
           hitSlop={8}
           onPress={handleBack}
           style={[styles.backButton, { top: sideButtonTop }]}
@@ -72,7 +72,7 @@ const Header = () => {
       {showCameraButton ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Abrir reconhecimento"
+          accessibilityLabel="Open recognition"
           hitSlop={8}
           onPress={handleOpenRecognition}
           style={[styles.cameraButton, { top: sideButtonTop }]}

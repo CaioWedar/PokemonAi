@@ -125,7 +125,7 @@ const PokemonDetails = () => {
           setEvolution(evolutionData);
         }
       } catch (error) {
-        console.error("Erro ao carregar detalhes do Pokémon:", error);
+        console.error("Failed to load Pokémon details:", error);
         if (!cancelled) {
           setEvolution(null);
           setDescription("");

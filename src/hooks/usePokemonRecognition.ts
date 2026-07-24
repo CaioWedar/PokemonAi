@@ -42,7 +42,7 @@ export function usePokemonRecognition() {
       : `YOLO in [${inputShape.join(",")}] -> out [${outputShape.join(",")}]`;
 
   const [detections, setDetections] = useState<DetectionBox[]>([]);
-  const [statusText, setStatusText] = useState("Procurando Pokémon...");
+  const [statusText, setStatusText] = useState("Looking for Pokémon...");
   const [debugInfo, setDebugInfo] = useState("");
   const lastInferenceAt = useSharedValue(0);
 
@@ -105,7 +105,7 @@ export function usePokemonRecognition() {
           if (result == null) {
             runOnJS(updateDetections)(
               [],
-              "Formato de saída inválido",
+              "Invalid output format",
               modelInfo,
             );
             return;
@@ -118,7 +118,7 @@ export function usePokemonRecognition() {
           runOnJS(updateDetections)(
             result.detections,
             result.status,
-            result.status === "Saída YOLO inválida" ? modelInfo : debug,
+            result.status === "Invalid YOLO output" ? modelInfo : debug,
           );
         } finally {
           resized.dispose();
@@ -126,7 +126,7 @@ export function usePokemonRecognition() {
       } catch (error) {
         runOnJS(updateDetections)(
           [],
-          "Erro na inferência",
+          "Inference error",
           `${modelInfo} | ${String(error)}`,
         );
       } finally {

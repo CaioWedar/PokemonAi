@@ -177,7 +177,7 @@ export const POKEDEX_LIST: PokedexPokemon[] = GEN1_POKEMON_NAMES.map(
       id: String(pokeApiId),
       pokeApiId,
       name,
-      // Só os 5 do modelo começam desconhecidos; o resto já aparece na lista.
+      // Only the model's 5 start unknown; the rest already appear in the list.
       isPokemonKnown: !MODEL_RECOGNIZABLE_POKEMON_IDS.has(pokeApiId),
     };
   },

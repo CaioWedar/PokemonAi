@@ -21,10 +21,10 @@ export default function AppLayout() {
       try {
         lottieRef.current?.play(0, 160);
 
-        // Simula um tempo mínimo de 2 segundos de splash para não piscar muito rápido
+        // Enforce a 2s minimum splash so it doesn't flash too quickly
         await new Promise((resolve) => setTimeout(resolve, 2000));
       } catch (error) {
-        console.error("Erro ao carregar dados:", error);
+        console.error("Failed to load data:", error);
       } finally {
         setApiLoaded(true);
       }

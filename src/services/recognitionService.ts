@@ -1,4 +1,4 @@
-/** Labels na mesma ordem do data.yaml (nc: 5). */
+/** Labels in the same order as data.yaml (nc: 5). */
 const POKEMON_LABELS: string[] = [
   "Eevee",
   "Gengar",
@@ -292,7 +292,7 @@ export function processModelOutput({
     if (numClasses <= 0) {
       return {
         detections: [],
-        status: "Saída YOLO inválida",
+        status: "Invalid YOLO output",
         debug: "",
       };
     }
@@ -358,32 +358,32 @@ export function processModelOutput({
       y: box.y,
       width: box.width,
       height: box.height,
-      label: POKEMON_LABELS[box.classIdx] ?? `Classe ${box.classIdx}`,
+      label: POKEMON_LABELS[box.classIdx] ?? `Class ${box.classIdx}`,
       confidence: box.score,
     });
   }
 
   const topLabel =
-    topClass >= 0 ? (POKEMON_LABELS[topClass] ?? `Classe ${topClass}`) : "nenhum";
+    topClass >= 0 ? (POKEMON_LABELS[topClass] ?? `Class ${topClass}`) : "none";
   const topInfo =
     topClass >= 0
-      ? `melhor ${topLabel} ${(topScore * 100).toFixed(1)}%`
-      : "sem scores válidos";
+      ? `best ${topLabel} ${(topScore * 100).toFixed(1)}%`
+      : "no valid scores";
   const classWarning =
     outputKind === "raw" && numClasses !== POKEMON_LABELS.length
-      ? `classes modelo=${numClasses} labels=${POKEMON_LABELS.length} | `
+      ? `model classes=${numClasses} labels=${POKEMON_LABELS.length} | `
       : "";
   const debug =
     classWarning +
-    `${outputKind} | ${candidates.length} candidatos | ${topInfo}` +
+    `${outputKind} | ${candidates.length} candidates | ${topInfo}` +
     (visible.length > 0
-      ? ` | exibindo ${visible.length}`
-      : ` | nenhum >= ${DISPLAY_THRESHOLD * 100}%`);
+      ? ` | showing ${visible.length}`
+      : ` | none >= ${DISPLAY_THRESHOLD * 100}%`);
 
   const status =
     visible.length > 0
-      ? `${visible.length} Pokémon detectado(s)`
-      : "Procurando Pokémon...";
+      ? `${visible.length} Pokémon detected`
+      : "Looking for Pokémon...";
 
   return {
     detections: visible,

@@ -92,9 +92,9 @@ export default function Recognition() {
   if (!hasPermission) {
     return (
       <View style={styles.centered}>
-        <Text style={styles.errorText}>Câmera bloqueada</Text>
+        <Text style={styles.errorText}>Camera blocked</Text>
         <Text style={styles.message}>
-          A Pokédex precisa de acesso à câmera para identificar Pokémons.
+          Pokédex needs camera access to identify Pokémon.
         </Text>
         <Pressable
           style={styles.button}
@@ -103,7 +103,7 @@ export default function Recognition() {
           }
         >
           <Text style={styles.buttonText}>
-            {canRequestPermission ? "Permitir câmera" : "Abrir configurações"}
+            {canRequestPermission ? "Allow camera" : "Open settings"}
           </Text>
         </Pressable>
       </View>
@@ -114,7 +114,7 @@ export default function Recognition() {
     return (
       <View style={styles.centered}>
         <ActivityIndicator size="large" color="#E63F3F" />
-        <Text style={styles.message}>Iniciando câmera...</Text>
+        <Text style={styles.message}>Starting camera...</Text>
       </View>
     );
   }
@@ -123,7 +123,7 @@ export default function Recognition() {
     return (
       <View style={styles.centered}>
         <ActivityIndicator size="large" color="#E63F3F" />
-        <Text style={styles.message}>Carregando modelo...</Text>
+        <Text style={styles.message}>Loading model...</Text>
       </View>
     );
   }
@@ -131,7 +131,7 @@ export default function Recognition() {
   if (plugin.state === "error") {
     return (
       <View style={styles.centered}>
-        <Text style={styles.errorText}>Erro ao carregar modelo TFLite.</Text>
+        <Text style={styles.errorText}>Failed to load TFLite model.</Text>
         <Text style={styles.message}>{String(plugin.error)}</Text>
       </View>
     );
