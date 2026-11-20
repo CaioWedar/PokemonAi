@@ -1,67 +1,143 @@
 import theme from "@Style/theme";
-import Svg, { Circle, G, Path, Rect, Text } from "react-native-svg";
+import Svg, { Circle, Rect, Text } from "react-native-svg";
 
 type PokedexLogoProps = {
   width?: number | string;
   height?: number | string;
 };
 
-const OUTLINE = theme.colors.text.primary;
+const INK = theme.colors.text.primary;
 const RED = theme.colors.brand.pokedexRed;
+const RED_DARK = theme.colors.brand.pokedexDarkRed;
+const YELLOW = theme.colors.brand.pokemonYellow;
+const BLUE = theme.colors.brand.pokemonBlue;
+const GREEN = theme.colors.statBar.good;
 const WHITE = theme.colors.background.primary;
+const PIXEL = theme.fonts.family.pixel;
+
+const VIEW_WIDTH = 224;
+const VIEW_HEIGHT = 72;
 
 /**
- * Flat "Pokédex AI" wordmark matching the app's outlined Pokéball/camera icons.
- * `textLength` pins the word width so it never collides with the "AI" badge,
- * whatever system font the device renders.
+ * "Device" logo (option A in the Figma "Logo explorations" board): a tiny
+ * Pokédex — red shell, blue lens, three LEDs — next to the pixel wordmark
+ * with a hard ink offset and an "AI.SCAN" LCD strip.
+ *
+ * `textLength` pins each word's width so the layout holds even if the pixel
+ * font hasn't loaded and the system font is used instead.
  */
 export default function PokedexLogo({
-  width = 220,
   height = 48,
+  width = (Number(height) * VIEW_WIDTH) / VIEW_HEIGHT,
 }: PokedexLogoProps) {
   return (
     <Svg
       width={width}
       height={height}
-      viewBox="0 0 230 50"
+      viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
       accessibilityRole="image"
       accessibilityLabel="Pokédex AI"
     >
-      <G stroke={OUTLINE} strokeWidth={3.5} strokeLinejoin="round">
-        <Path d="M7 25 A18 18 0 0 1 43 25 Z" fill={RED} />
-        <Path d="M7 25 A18 18 0 0 0 43 25 Z" fill={WHITE} />
-        <Circle cx={25} cy={25} r={6} fill={WHITE} />
-      </G>
-      <Text
-        x={52}
-        y={34}
-        fontSize={25}
-        fontWeight="900"
-        fill={OUTLINE}
-        textLength={120}
-        lengthAdjust="spacingAndGlyphs"
-      >
-        Pokédex
-      </Text>
+      {/* Device: hard shadow, shell, lens, LEDs, speaker */}
+      <Rect x={4} y={6} width={64} height={64} rx={14} fill={INK} />
       <Rect
-        x={180}
-        y={10}
-        width={46}
-        height={30}
-        rx={9}
+        x={1.75}
+        y={3.75}
+        width={60.5}
+        height={60.5}
+        rx={12.25}
         fill={RED}
-        stroke={OUTLINE}
+        stroke={INK}
         strokeWidth={3.5}
       />
-      <Text
-        x={203}
-        y={32}
-        textAnchor="middle"
-        fontSize={19}
-        fontWeight="900"
+      <Circle
+        cx={26}
+        cy={28}
+        r={16.25}
         fill={WHITE}
+        stroke={INK}
+        strokeWidth={3.5}
+      />
+      <Circle
+        cx={26}
+        cy={28}
+        r={10.5}
+        fill={BLUE}
+        stroke={INK}
+        strokeWidth={3}
+      />
+      <Circle cx={21.5} cy={23.5} r={3.5} fill={WHITE} />
+      <Circle
+        cx={52.5}
+        cy={14.5}
+        r={3.5}
+        fill={RED_DARK}
+        stroke={INK}
+        strokeWidth={2}
+      />
+      <Circle
+        cx={52.5}
+        cy={26.5}
+        r={3.5}
+        fill={YELLOW}
+        stroke={INK}
+        strokeWidth={2}
+      />
+      <Circle
+        cx={52.5}
+        cy={38.5}
+        r={3.5}
+        fill={GREEN}
+        stroke={INK}
+        strokeWidth={2}
+      />
+      <Rect
+        x={13}
+        y={53}
+        width={38}
+        height={6}
+        rx={3}
+        fill={RED_DARK}
+        stroke={INK}
+        strokeWidth={2}
+      />
+
+      {/* Wordmark with hard ink offset */}
+      <Text
+        x={80}
+        y={34}
+        fontFamily={PIXEL}
+        fontSize={20}
+        fill={INK}
+        textLength={140}
+        lengthAdjust="spacingAndGlyphs"
       >
-        AI
+        POKEDEX
+      </Text>
+      <Text
+        x={78}
+        y={32}
+        fontFamily={PIXEL}
+        fontSize={20}
+        fill={RED}
+        textLength={140}
+        lengthAdjust="spacingAndGlyphs"
+      >
+        POKEDEX
+      </Text>
+
+      {/* LCD strip */}
+      <Rect x={78} y={40} width={86} height={26} rx={6} fill={INK} />
+      <Text
+        x={85}
+        y={58}
+        fontFamily={PIXEL}
+        fontSize={10}
+        fill={GREEN}
+        textLength={70}
+        lengthAdjust="spacingAndGlyphs"
+      >
+        AI.SCAN
       </Text>
     </Svg>
   );

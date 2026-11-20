@@ -64,6 +64,8 @@ const fonts = {
   family: {
     regular: "System",
     heading: "System",
+    // Loaded in src/app/_layout.tsx via @expo-google-fonts/press-start-2p.
+    pixel: "PressStart2P_400Regular",
   },
   size: {
     xs: 11,

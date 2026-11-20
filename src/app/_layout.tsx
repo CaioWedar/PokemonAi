@@ -1,4 +1,8 @@
 import PokeSplash from "@Assets/images/lottie/poke_splash.json";
+import {
+  PressStart2P_400Regular,
+  useFonts,
+} from "@expo-google-fonts/press-start-2p";
 import Header from "@Components/Header";
 import { PokeballTransitionProvider } from "@Providers/pokeballTransition";
 import { RecognizedPokemonProvider } from "@Providers/recognizedPokemon";
@@ -15,6 +19,10 @@ export default function AppLayout() {
   const [apiLoaded, setApiLoaded] = useState(false);
   const [animationFinished, setAnimationFinished] = useState(false);
   const lottieRef = useRef<LottieView>(null);
+  // The pixel font is part of the design system (titles, numbers, logo).
+  // If it fails to load we still open the app with the system font.
+  const [fontsLoaded, fontError] = useFonts({ PressStart2P_400Regular });
+  const fontsReady = fontsLoaded || fontError != null;
 
   useEffect(() => {
     async function loadPokeData() {
@@ -40,7 +48,7 @@ export default function AppLayout() {
     }
   }, [apiLoaded]);
 
-  if (apiLoaded && animationFinished) {
+  if (apiLoaded && animationFinished && fontsReady) {
     return (
       <RecognizedPokemonProvider>
         <PokeballTransitionProvider>
