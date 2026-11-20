@@ -15,10 +15,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.spacing.screen,
     paddingBottom: theme.spacing.xxl,
   },
-  logo: {
-    width: 200,
-    height: 50,
-  },
   backButton: {
     position: "absolute",
     left: theme.spacing.xl,

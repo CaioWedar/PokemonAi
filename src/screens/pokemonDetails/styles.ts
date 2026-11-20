@@ -41,6 +41,21 @@ const styles = StyleSheet.create({
     padding: theme.spacing.xl,
     gap: theme.spacing.xxl,
   },
+  lockedContent: {
+    alignItems: "center",
+    gap: theme.spacing.xxxl,
+    paddingHorizontal: theme.spacing.screen,
+  },
+  lockedTitle: {
+    color: theme.colors.state.unknown,
+    fontSize: theme.fonts.size.xxl,
+    fontWeight: theme.fonts.weight.bold,
+  },
+  lockedMessage: {
+    color: theme.colors.text.primary,
+    fontSize: theme.fonts.size.lg,
+    textAlign: "center",
+  },
   separator: {
     height: 2,
     width: "100%",

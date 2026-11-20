@@ -2,6 +2,7 @@ import PokeSplash from "@Assets/images/lottie/poke_splash.json";
 import Header from "@Components/Header";
 import { PokeballTransitionProvider } from "@Providers/pokeballTransition";
 import { RecognizedPokemonProvider } from "@Providers/recognizedPokemon";
+import theme from "@Style/theme";
 import { Slot } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import LottieView from "lottie-react-native";
@@ -13,7 +14,6 @@ SplashScreen.preventAutoHideAsync();
 export default function AppLayout() {
   const [apiLoaded, setApiLoaded] = useState(false);
   const [animationFinished, setAnimationFinished] = useState(false);
-  const [initialPokemons, setInitialPokemons] = useState<any[]>([]);
   const lottieRef = useRef<LottieView>(null);
 
   useEffect(() => {
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: "red",
+    backgroundColor: theme.colors.brand.pokedexRed,
     justifyContent: "center",
     alignItems: "center",
   },

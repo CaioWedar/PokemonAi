@@ -15,6 +15,9 @@ const styles = StyleSheet.create({
   spriteDimmed: {
     opacity: 0.55,
   },
+  spriteUnknown: {
+    opacity: 0.35,
+  },
 });
 
 export default styles;

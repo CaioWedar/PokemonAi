@@ -12,7 +12,8 @@ import theme, { getPokemonTypeColor } from "@Style/theme";
 import { Image } from "expo-image";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
-import { View } from "react-native";
+import { useRecognizedPokemon } from "@Providers/recognizedPokemon";
+import { Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { EvolutionChainResponse } from "@Types/evolution";
@@ -54,6 +55,9 @@ const PokemonDetails = () => {
     return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
   }, [params.id]);
 
+  const { isPokemonKnown } = useRecognizedPokemon();
+  const isLocked = pokeApiId != null && !isPokemonKnown(pokeApiId);
+
   const { animatedContentStyle } = usePokemonDetailsTransition();
   const [evolution, setEvolution] = useState<EvolutionChainResponse | null>(
     null,
@@ -81,7 +85,7 @@ const PokemonDetails = () => {
   );
 
   useEffect(() => {
-    if (!pokeApiId) {
+    if (!pokeApiId || isLocked) {
       setEvolution(null);
       setDescription("");
       setApiStats([]);
@@ -140,7 +144,25 @@ const PokemonDetails = () => {
     return () => {
       cancelled = true;
     };
-  }, [pokeApiId]);
+  }, [isLocked, pokeApiId]);
+
+  if (isLocked) {
+    return (
+      <View style={styles.container}>
+        <Animated.View style={[styles.lockedContent, animatedContentStyle]}>
+          <PokemonImageCard
+            imageUrl=""
+            isPokemonKnown={false}
+            customSize={styles.pokemonSprite}
+          />
+          <Text style={styles.lockedTitle}>???</Text>
+          <Text style={styles.lockedMessage}>
+            Find this Pokémon with the camera to unlock its entry.
+          </Text>
+        </Animated.View>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>

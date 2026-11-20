@@ -1,10 +1,12 @@
+import { BackArrow } from "@Assets/images/icons";
 import { RECOGNITION_FADE_OUT_DURATION } from "@Constants/animation";
 import { MODEL_LABEL_TO_POKEAPI_ID } from "@Constants/pokemon";
 import { usePokemonRecognition } from "@Hooks/usePokemonRecognition";
 import { useRecognizedPokemon } from "@Providers/recognizedPokemon";
 import { DISPLAY_THRESHOLD } from "@Services/recognitionService";
+import theme from "@Style/theme";
 import { useRouter } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Linking,
@@ -18,14 +20,23 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Camera } from "react-native-vision-camera";
 
 import styles from "./styles";
 
+/**
+ * How many inferences in a row must agree on the same Pokémon before it is
+ * unlocked. With INFERENCE_INTERVAL_MS = 350 this is roughly one second.
+ */
+const REQUIRED_CONSECUTIVE_DETECTIONS = 3;
+
 export default function Recognition() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { markPokemonRecognized } = useRecognizedPokemon();
   const hasNavigatedRef = useRef(false);
+  const streakRef = useRef<{ label: string; count: number } | null>(null);
   const [isCameraActive, setIsCameraActive] = useState(true);
   const fadeOpacity = useSharedValue(0);
   const {
@@ -45,22 +56,48 @@ export default function Recognition() {
     opacity: fadeOpacity.value,
   }));
 
-  useEffect(() => {
-    if (hasNavigatedRef.current || detections.length === 0) {
+  const handleClose = useCallback(() => {
+    if (hasNavigatedRef.current) {
       return;
     }
 
-    const bestDetection = detections.reduce((best, current) =>
-      current.confidence > best.confidence ? current : best,
-    );
+    if (router.canGoBack()) {
+      router.back();
+      return;
+    }
 
-    if (bestDetection.confidence < DISPLAY_THRESHOLD) {
+    router.replace("/");
+  }, [router]);
+
+  useEffect(() => {
+    if (hasNavigatedRef.current) {
+      return;
+    }
+
+    const bestDetection =
+      detections.length > 0
+        ? detections.reduce((best, current) =>
+            current.confidence > best.confidence ? current : best,
+          )
+        : null;
+
+    if (bestDetection == null || bestDetection.confidence < DISPLAY_THRESHOLD) {
+      streakRef.current = null;
       return;
     }
 
     const pokeApiId = MODEL_LABEL_TO_POKEAPI_ID[bestDetection.label];
 
     if (pokeApiId == null) {
+      streakRef.current = null;
+      return;
+    }
+
+    const streak = streakRef.current;
+    const count = streak?.label === bestDetection.label ? streak.count + 1 : 1;
+    streakRef.current = { label: bestDetection.label, count };
+
+    if (count < REQUIRED_CONSECUTIVE_DETECTIONS) {
       return;
     }
 
@@ -89,8 +126,27 @@ export default function Recognition() {
     })();
   }, [detections, fadeOpacity, markPokemonRecognized, router]);
 
+  const closeButton = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Close camera"
+      hitSlop={8}
+      onPress={handleClose}
+      style={[styles.closeButton, { top: insets.top + theme.spacing.sm }]}
+    >
+      <BackArrow color={theme.colors.text.inverse} />
+    </Pressable>
+  );
+
+  const withCloseButton = (content: ReactNode) => (
+    <View style={styles.container}>
+      {content}
+      {closeButton}
+    </View>
+  );
+
   if (!hasPermission) {
-    return (
+    return withCloseButton(
       <View style={styles.centered}>
         <Text style={styles.errorText}>Camera blocked</Text>
         <Text style={styles.message}>
@@ -106,39 +162,41 @@ export default function Recognition() {
             {canRequestPermission ? "Allow camera" : "Open settings"}
           </Text>
         </Pressable>
-      </View>
+      </View>,
     );
   }
 
   if (device == null) {
-    return (
+    return withCloseButton(
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color="#E63F3F" />
+        <ActivityIndicator size="large" color={theme.colors.brand.pokedexRed} />
         <Text style={styles.message}>Starting camera...</Text>
-      </View>
+      </View>,
     );
   }
 
   if (plugin.state === "loading") {
-    return (
+    return withCloseButton(
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color="#E63F3F" />
+        <ActivityIndicator size="large" color={theme.colors.brand.pokedexRed} />
         <Text style={styles.message}>Loading model...</Text>
-      </View>
+      </View>,
     );
   }
 
   if (plugin.state === "error") {
-    return (
+    return withCloseButton(
       <View style={styles.centered}>
         <Text style={styles.errorText}>Failed to load TFLite model.</Text>
-        <Text style={styles.message}>{String(plugin.error)}</Text>
-      </View>
+        {__DEV__ ? (
+          <Text style={styles.message}>{String(plugin.error)}</Text>
+        ) : null}
+      </View>,
     );
   }
 
-  return (
-    <View style={styles.container}>
+  return withCloseButton(
+    <>
       <Camera
         style={styles.camera}
         device={device}
@@ -170,7 +228,7 @@ export default function Recognition() {
         ))}
       </View>
 
-      <View style={styles.overlay}>
+      <View style={styles.overlay} pointerEvents="none">
         <View
           style={[
             styles.card,
@@ -184,10 +242,10 @@ export default function Recognition() {
               {detections.map((d) => d.label).join(", ")}
             </Text>
           )}
-          {debugInfo.length > 0 && (
+          {__DEV__ && debugInfo.length > 0 && (
             <Text style={styles.cardDebug}>{debugInfo}</Text>
           )}
-          {modelInfo.length > 0 && (
+          {__DEV__ && modelInfo.length > 0 && (
             <Text style={styles.cardDebug}>{modelInfo}</Text>
           )}
         </View>
@@ -197,6 +255,6 @@ export default function Recognition() {
         pointerEvents="none"
         style={[styles.fadeOverlay, fadeStyle]}
       />
-    </View>
+    </>,
   );
 }

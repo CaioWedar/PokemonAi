@@ -25,6 +25,17 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.background.primary,
     zIndex: 10,
   },
+  closeButton: {
+    position: "absolute",
+    left: theme.spacing.xl,
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 22,
+    backgroundColor: theme.colors.background.overlaySoft,
+    zIndex: 20,
+  },
   centered: {
     flex: 1,
     alignItems: "center",

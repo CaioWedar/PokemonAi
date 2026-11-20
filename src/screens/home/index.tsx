@@ -117,7 +117,7 @@ const Home = () => {
             imageUrl={selectedPokemonImageUrl}
             isPokemonKnown={isCardSelected?.isPokemonKnown || false}
           />
-          {isCardSelected ? (
+          {isCardSelected?.isPokemonKnown ? (
             <Button title="Details" onPress={handleOpenDetails} />
           ) : null}
         </View>
