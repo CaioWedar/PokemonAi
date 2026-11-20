@@ -44,7 +44,8 @@ A component starts in `screens/<screen>/components/`. Move it to `src/components
 - Every color, size, spacing, radius, font and duration comes from `@Style/theme`. No hex, `rgba`, named colors or magic numbers elsewhere — ESLint (`react-native/no-color-literals`) enforces colors.
 - Spacing scale: `theme.space[1..8]` = 4, 8, 12, 16, 20, 24, 32 px (4 px grid).
 - Text uses the `Text` variants from the design system (`display`, `title`, `number` in the pixel font; `body`, `label`, `caption` in the system font).
-- The visual signature is the thick dark outline (`theme.border.width` in `theme.colors.ink`) instead of shadows.
+- The visual signature is the thick dark outline (`theme.border.width.default` in `theme.color.ink`) instead of shadows.
+- Token names mirror the Figma variables 1:1 (`color/brand/red` → `theme.color.brand.red`). Until the theme is regenerated from Figma, `src/style/theme.ts` still uses the legacy names (`colors`, `spacing`).
 
 ## Tooling
 
