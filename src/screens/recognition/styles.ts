@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: -22,
     left: 0,
-    backgroundColor: "rgba(227, 53, 13, 0.9)",
+    backgroundColor: theme.colors.background.detectionLabel,
     paddingHorizontal: theme.spacing.md,
     paddingVertical: theme.spacing.xs,
     borderRadius: theme.radii.sm,

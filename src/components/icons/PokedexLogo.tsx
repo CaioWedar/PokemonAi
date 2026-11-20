@@ -1,10 +1,10 @@
 import theme from "@Style/theme";
 import Svg, { Circle, G, Path, Rect, Text } from "react-native-svg";
 
-interface PokedexLogoProps {
+type PokedexLogoProps = {
   width?: number | string;
   height?: number | string;
-}
+};
 
 const OUTLINE = theme.colors.text.primary;
 const RED = theme.colors.brand.pokedexRed;

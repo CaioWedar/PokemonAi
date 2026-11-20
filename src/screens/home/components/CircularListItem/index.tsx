@@ -1,4 +1,4 @@
-import PekemonsCard from "@Components/PokemonCard";
+import PokemonCard from "@Screens/home/components/PokemonCard";
 import type { PokedexPokemon } from "@Constants/pokemon";
 import theme from "@Style/theme";
 import { memo } from "react";
@@ -25,7 +25,7 @@ type CircularListItemProps = {
   onPress: (item: PokedexPokemon) => void;
 };
 
-const CircularListItem = ({
+function CircularListItem({
   index,
   scrollY,
   listHeight,
@@ -33,7 +33,7 @@ const CircularListItem = ({
   item,
   isSelected,
   onPress,
-}: CircularListItemProps) => {
+}: CircularListItemProps) {
   const animatedStyle = useAnimatedStyle(() => {
     const height = listHeight.value;
     if (height <= 0) {
@@ -76,7 +76,7 @@ const CircularListItem = ({
 
   return (
     <Animated.View style={[styles.container, animatedStyle]}>
-      <PekemonsCard
+      <PokemonCard
         pokeApiId={item.pokeApiId}
         pokemonName={item.name}
         isPokemonKnown={item.isPokemonKnown}
@@ -85,6 +85,6 @@ const CircularListItem = ({
       />
     </Animated.View>
   );
-};
+}
 
 export default memo(CircularListItem);

@@ -5,7 +5,7 @@ Expo / React Native Pokédex for Generation 1, with on-device Pokémon recogniti
 ## Getting started
 
 ```bash
-yarn
+yarn install
 yarn start
 ```
 
@@ -30,7 +30,7 @@ Camera frame → resize to 640×640 → pokedex.tflite (YOLO)
 
 - Model file: [`assets/model/pokedex.tflite`](assets/model/pokedex.tflite)
 - Inference hook: [`src/hooks/usePokemonRecognition.ts`](src/hooks/usePokemonRecognition.ts)
-- Post-processing: [`src/services/recognitionService.ts`](src/services/recognitionService.ts)
+- Post-processing: [`src/services/recognition/recognitionService.ts`](src/services/recognition/recognitionService.ts)
 
 **Limitation:** recognition works best on images similar to the training dataset. Photos outside that domain often fail or score below the confidence threshold.
 
@@ -60,7 +60,7 @@ List building lives in [`RecognizedPokemonProvider`](src/providers/recognizedPok
 
 ### Persistence
 
-Recognized IDs are kept in memory (React Context `Set`) and persisted with AsyncStorage under `@pokedexai/recognized-pokemon-ids` ([`src/services/recognizedPokemonStorage.ts`](src/services/recognizedPokemonStorage.ts)). After a restart, previously unlocked Pokémon stay unlocked.
+Recognized IDs are kept in memory (React Context `Set`) and persisted with AsyncStorage under `@pokedexai/recognized-pokemon-ids` ([`src/services/storage/recognizedPokemonStorage.ts`](src/services/storage/recognizedPokemonStorage.ts)). After a restart, previously unlocked Pokémon stay unlocked.
 
 ## Dataset
 
@@ -78,7 +78,7 @@ Splash screen in [`src/app/_layout.tsx`](src/app/_layout.tsx) using [`assets/ima
 
 ### Reanimated (`react-native-reanimated`)
 
-- Circular list effect on Home — [`CircularListItem`](src/components/CircularListItem/index.tsx)
+- Circular list effect on Home — [`CircularListItem`](src/screens/home/components/CircularListItem/index.tsx)
 - Content fade in/out between screens — [`usePokedexContentFade`](src/hooks/usePokedexContentFade.ts)
 - Pokéball transition between Home and Details — [`PokeballTransitionProvider`](src/providers/pokeballTransition/PokeballTransitionProvider.tsx) + [`PokeballLayer`](src/components/PokeballLayer/index.tsx)
 - Fade-to-black after a successful recognition — [`src/screens/recognition`](src/screens/recognition/index.tsx)

@@ -1,4 +1,4 @@
-import { buildPokemonStatBars } from "@Services/pokemonStatsService";
+import { buildPokemonStatBars } from "@Utils/pokemonStats";
 import { PokemonApiStat } from "@Types/stats";
 import { useMemo } from "react";
 import { Text, View } from "react-native";
@@ -18,7 +18,7 @@ type PokemonStatsProps = {
   apiStats: PokemonApiStat[];
 };
 
-const PokemonStats = ({ apiStats }: PokemonStatsProps) => {
+function PokemonStats({ apiStats }: PokemonStatsProps) {
   const { stats } = useMemo(() => buildPokemonStatBars(apiStats), [apiStats]);
 
   if (stats.length === 0) {
@@ -48,6 +48,6 @@ const PokemonStats = ({ apiStats }: PokemonStatsProps) => {
       ))}
     </View>
   );
-};
+}
 
 export default PokemonStats;

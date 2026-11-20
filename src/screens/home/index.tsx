@@ -2,7 +2,7 @@ import Button from "@Components/Button";
 import CircularListItem, {
   CARD_HEIGHT,
   ITEM_SIZE,
-} from "@Components/CircularListItem";
+} from "@Screens/home/components/CircularListItem";
 import PokemonImageCard from "@Components/PokemonImageCard";
 import { getGen5AnimatedSpriteUrl } from "@Constants/pokeApi";
 import type { PokedexPokemon } from "@Constants/pokemon";
@@ -23,7 +23,7 @@ import { useHomeTransition } from "./useHomeTransition";
 
 const keyExtractor = (item: PokedexPokemon) => item.id;
 
-const Home = () => {
+function Home() {
   const { pokedexList } = useRecognizedPokemon();
   const listRef = useRef<Animated.FlatList<PokedexPokemon>>(null);
   const scrollY = useSharedValue(0);
@@ -146,6 +146,6 @@ const Home = () => {
       </Animated.View>
     </View>
   );
-};
+}
 
 export default Home;

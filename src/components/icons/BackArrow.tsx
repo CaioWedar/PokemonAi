@@ -1,27 +1,19 @@
 import theme from "@Style/theme";
 import Svg, { Path } from "react-native-svg";
 
-interface BackArrowProps {
+type BackArrowProps = {
   width?: number | string;
   height?: number | string;
   color?: string;
-  className?: string;
-}
+};
 
 export default function BackArrow({
   width = 28,
   height = 28,
   color = theme.colors.brand.pokedexRed,
-  className = "",
 }: BackArrowProps) {
   return (
-    <Svg
-      width={width}
-      height={height}
-      viewBox="0 0 45.58 45.58"
-      fill="none"
-      className={className}
-    >
+    <Svg width={width} height={height} viewBox="0 0 45.58 45.58" fill="none">
       <Path
         fill={color}
         d="M45.506,33.532c-1.741-7.42-7.161-17.758-23.554-19.942V7.047c0-1.364-0.826-2.593-2.087-3.113

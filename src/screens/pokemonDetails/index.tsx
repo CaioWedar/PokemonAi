@@ -1,7 +1,7 @@
-import DescriptionBox from "@Components/DescriptionBox";
-import EvolutionLine from "@Components/EvolutionLine";
+import DescriptionBox from "@Screens/pokemonDetails/components/DescriptionBox";
+import EvolutionLine from "@Screens/pokemonDetails/components/EvolutionLine";
 import PokemonImageCard from "@Components/PokemonImageCard";
-import PokemonStats from "@Components/PokemonStats";
+import PokemonStats from "@Screens/pokemonDetails/components/PokemonStats";
 import {
   getGen5AnimatedSpriteUrl,
   getPokemonApiUrl,
@@ -46,7 +46,7 @@ function mapPokemonTypes(apiTypes: PokemonApiTypeSlot[]): PokemonTypeBadge[] {
     });
 }
 
-const PokemonDetails = () => {
+function PokemonDetails() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ id?: string }>();
   const pokeApiId = useMemo(() => {
@@ -219,6 +219,6 @@ const PokemonDetails = () => {
       </Animated.ScrollView>
     </View>
   );
-};
+}
 
 export default PokemonDetails;

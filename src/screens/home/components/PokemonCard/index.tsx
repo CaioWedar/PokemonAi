@@ -4,21 +4,21 @@ import { memo } from "react";
 import { Text, TouchableOpacity } from "react-native";
 import styles from "./styles";
 
-interface PokemonCardProps {
+type PokemonCardProps = {
   pokeApiId: number;
   pokemonName: string;
   isPokemonKnown: boolean;
   isCardSelected: boolean;
   onClick: () => void;
-}
+};
 
-const PekemonsCard = ({
+function PokemonCard({
   pokeApiId,
   pokemonName,
   isPokemonKnown,
   isCardSelected,
   onClick,
-}: PokemonCardProps) => {
+}: PokemonCardProps) {
   const iconUrl = isPokemonKnown
     ? getGen5IconUrl(pokeApiId)
     : UNKNOWN_POKEMON_SPRITE_URL;
@@ -44,6 +44,6 @@ const PekemonsCard = ({
       </Text>
     </TouchableOpacity>
   );
-};
+}
 
-export default memo(PekemonsCard);
+export default memo(PokemonCard);

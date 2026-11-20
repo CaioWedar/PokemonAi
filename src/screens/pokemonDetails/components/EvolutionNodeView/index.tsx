@@ -1,5 +1,5 @@
-import { ArrowLeft } from "@Assets/images/icons";
-import EvolutionSprite from "@Components/EvolutionSprite";
+import { ArrowLeft } from "@Components/icons";
+import EvolutionSprite from "@Screens/pokemonDetails/components/EvolutionSprite";
 import theme from "@Style/theme";
 import { EvolutionNode } from "@Types/evolution";
 import { View } from "react-native";

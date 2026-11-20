@@ -6,7 +6,7 @@ import {
 import {
   loadRecognizedIds,
   saveRecognizedIds,
-} from "@Services/recognizedPokemonStorage";
+} from "@Services/storage/recognizedPokemonStorage";
 import {
   type ReactNode,
   useCallback,

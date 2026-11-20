@@ -331,7 +331,16 @@ export function processModelOutput({
         continue;
       }
 
-      const normalized = normalizeBox(cx, cy, w, h, padX, padY, scaledW, scaledH);
+      const normalized = normalizeBox(
+        cx,
+        cy,
+        w,
+        h,
+        padX,
+        padY,
+        scaledW,
+        scaledH,
+      );
       if (normalized == null) continue;
 
       pushCandidate(

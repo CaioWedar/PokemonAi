@@ -1,10 +1,5 @@
 export type PokemonStatName =
-  | "hp"
-  | "attack"
-  | "defense"
-  | "special-attack"
-  | "special-defense"
-  | "speed";
+  "hp" | "attack" | "defense" | "special-attack" | "special-defense" | "speed";
 
 export type PokemonApiStat = {
   base_stat: number;

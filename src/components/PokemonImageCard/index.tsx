@@ -3,17 +3,17 @@ import { Image } from "expo-image";
 import { View } from "react-native";
 import styles from "./styles";
 
-interface PokemonImageCardProps {
+type PokemonImageCardProps = {
   imageUrl: string;
   isPokemonKnown: boolean;
   customSize?: object;
-}
+};
 
-const PokemonImageCard = ({
+function PokemonImageCard({
   imageUrl,
   isPokemonKnown,
   customSize,
-}: PokemonImageCardProps) => {
+}: PokemonImageCardProps) {
   return (
     <View style={[styles.container, customSize]}>
       <Image
@@ -25,6 +25,6 @@ const PokemonImageCard = ({
       />
     </View>
   );
-};
+}
 
 export default PokemonImageCard;

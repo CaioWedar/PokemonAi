@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { useCallback, useMemo } from "react";
 import { View } from "react-native";
 
-import EvolutionNodeView from "@Components/EvolutionNodeView";
+import EvolutionNodeView from "@Screens/pokemonDetails/components/EvolutionNodeView";
 import {
   EvolutionChainLink,
   EvolutionChainResponse,
@@ -40,7 +40,7 @@ function toEvolutionNode(link: EvolutionChainLink): EvolutionNode | null {
   };
 }
 
-const EvolutionLine = ({ evolution, currentPokemonId }: EvolutionLineProps) => {
+function EvolutionLine({ evolution, currentPokemonId }: EvolutionLineProps) {
   const router = useRouter();
 
   const root = useMemo(
@@ -72,6 +72,6 @@ const EvolutionLine = ({ evolution, currentPokemonId }: EvolutionLineProps) => {
       />
     </View>
   );
-};
+}
 
 export default EvolutionLine;

@@ -16,7 +16,7 @@ import {
   prepareModelInput,
   processModelOutput,
   type DetectionBox,
-} from "@Services/recognitionService";
+} from "@Services/recognition/recognitionService";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 export function usePokemonRecognition() {
@@ -103,11 +103,7 @@ export function usePokemonRecognition() {
           });
 
           if (result == null) {
-            runOnJS(updateDetections)(
-              [],
-              "Invalid output format",
-              modelInfo,
-            );
+            runOnJS(updateDetections)([], "Invalid output format", modelInfo);
             return;
           }
 

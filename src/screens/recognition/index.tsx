@@ -1,12 +1,18 @@
-import { BackArrow } from "@Assets/images/icons";
+import { BackArrow } from "@Components/icons";
 import { RECOGNITION_FADE_OUT_DURATION } from "@Constants/animation";
 import { MODEL_LABEL_TO_POKEAPI_ID } from "@Constants/pokemon";
 import { usePokemonRecognition } from "@Hooks/usePokemonRecognition";
 import { useRecognizedPokemon } from "@Providers/recognizedPokemon";
-import { DISPLAY_THRESHOLD } from "@Services/recognitionService";
+import { DISPLAY_THRESHOLD } from "@Services/recognition/recognitionService";
 import theme from "@Style/theme";
 import { useRouter } from "expo-router";
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   ActivityIndicator,
   Linking,

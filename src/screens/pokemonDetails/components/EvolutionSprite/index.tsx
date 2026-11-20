@@ -28,7 +28,9 @@ function EvolutionSprite({
       style={styles.spriteButton}
     >
       <Image
-        source={{ uri: isKnown ? getGen5IconUrl(id) : UNKNOWN_POKEMON_SPRITE_URL }}
+        source={{
+          uri: isKnown ? getGen5IconUrl(id) : UNKNOWN_POKEMON_SPRITE_URL,
+        }}
         style={[
           styles.sprite,
           isCurrent ? styles.spriteCurrent : styles.spriteDimmed,

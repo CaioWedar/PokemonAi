@@ -11,6 +11,7 @@ const colors = {
     elevatedDark: "#121212",
     overlay: "rgba(0,0,0,0.75)",
     overlaySoft: "rgba(0,0,0,0.5)",
+    detectionLabel: "rgba(227, 53, 13, 0.9)",
   },
   text: {
     primary: "#1F1F1F",
