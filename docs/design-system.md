@@ -8,16 +8,18 @@ Spec for the Figma file (the visual source of truth) and for `src/style/theme.ts
 
 ## 1. Figma file structure
 
-| Page             | Contents                                                         |
-| ---------------- | ---------------------------------------------------------------- |
-| `0 · Cover`      | Logo, version, link to this doc                                  |
-| `1 · Tokens`     | Swatches and type specimens bound to the variables below         |
-| `2 · Components` | One frame per component, every variant as a Figma component set  |
-| `3 · Screens`    | Phone frames (390 × 844, iPhone 14) for each screen in section 5 |
+**File:** [PokedexAI — Design System](https://www.figma.com/design/41ZdSR0cCwqhIOuNAmY3L5) (Starter plan: 3 pages, 1 variable mode).
+
+| Page              | Contents                                                                                     |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| `1 · Foundations` | Cover, color swatches, type specimens, space, radius and border — all bound to the variables |
+| `2 · Components`  | Every component in section 3 as a component set with variants and text properties            |
+| `3 · Screens`     | Phone frames (390 × 844) for each screen in section 5, built from component instances        |
 
 Setup:
 
-- **Variables** (Local variables panel): one collection per group — `color`, `space`, `radius`, `border`, `motion`. A single mode, `Light` (dark mode comes later as a second mode).
+- **Variables**: collections `Primitives` (raw values, hidden from pickers), `Color` (semantic, aliases the primitives), `Space`, `Radius`, `Border`, `Motion`. A single mode, `Value`; dark mode needs a second mode (Professional plan). Each variable's code syntax is its path in code (`theme.color.brand.red`).
+- **Sprites** in the Figma screens are colored circles standing in for the PokeAPI sprites the app loads at runtime.
 - **Text styles** for typography (Figma variables don't hold full type styles).
 - **Fonts**: `Press Start 2P` (Google Fonts, available in Figma) and `Inter` standing in for the system font (SF Pro/Roboto on device).
 - Components use **Auto layout** and are bound to variables. Don't type raw hex or pixel values.
