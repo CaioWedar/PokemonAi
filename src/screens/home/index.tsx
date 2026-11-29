@@ -5,6 +5,7 @@ import CircularListItem, {
 } from "@Screens/home/components/CircularListItem";
 import PokemonImageCard from "@Components/PokemonImageCard";
 import { getGen5AnimatedSpriteUrl } from "@Constants/pokeApi";
+import { useTabBarInset } from "@Hooks/useTabBarInset";
 import type { PokedexPokemon } from "@Constants/pokemon";
 import { useRecognizedPokemon } from "@Providers/recognizedPokemon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -25,6 +26,7 @@ const keyExtractor = (item: PokedexPokemon) => item.id;
 
 function Home() {
   const { pokedexList } = useRecognizedPokemon();
+  const tabBarInset = useTabBarInset();
   const listRef = useRef<Animated.FlatList<PokedexPokemon>>(null);
   const scrollY = useSharedValue(0);
   const listHeight = useSharedValue(0);
@@ -110,7 +112,7 @@ function Home() {
   );
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingBottom: tabBarInset }]}>
       <Animated.View style={[styles.content, animatedContentStyle]}>
         <View style={styles.pokemonImageCardContainer}>
           <PokemonImageCard

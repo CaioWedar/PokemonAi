@@ -105,7 +105,10 @@ export default function PokeballTransitionProvider({
   );
 
   const shouldShowPokeball =
-    pathname === "/" || pathname === "/details" || isTransitioning;
+    pathname === "/" ||
+    pathname === "/details" ||
+    pathname === "/trainer" ||
+    isTransitioning;
 
   return (
     <PokeballTransitionContext.Provider value={contextValue}>

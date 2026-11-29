@@ -4,6 +4,7 @@ import {
   useFonts,
 } from "@expo-google-fonts/press-start-2p";
 import Header from "@Components/Header";
+import TabBar from "@Components/TabBar";
 import { PokeballTransitionProvider } from "@Providers/pokeballTransition";
 import { RecognizedPokemonProvider } from "@Providers/recognizedPokemon";
 import theme from "@Style/theme";
@@ -55,6 +56,7 @@ export default function AppLayout() {
           <View style={styles.appShell}>
             <Slot />
             <Header />
+            <TabBar />
           </View>
         </PokeballTransitionProvider>
       </RecognizedPokemonProvider>

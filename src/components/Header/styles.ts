@@ -24,19 +24,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     zIndex: 1,
   },
-  cameraButton: {
-    position: "absolute",
-    right: theme.space[3],
-    width: 44,
-    height: 44,
-    alignItems: "center",
-    justifyContent: "center",
-    zIndex: 1,
-  },
-  cameraIcon: {
-    width: 36,
-    height: 36,
-  },
 });
 
 export default styles;
