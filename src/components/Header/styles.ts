@@ -4,7 +4,7 @@ import { StyleSheet } from "react-native";
 const styles = StyleSheet.create({
   container: {
     width: "100%",
-    backgroundColor: theme.colors.background.primary,
+    backgroundColor: theme.color.surface.base,
     position: "absolute",
     top: 0,
     left: 0,
@@ -12,12 +12,12 @@ const styles = StyleSheet.create({
     zIndex: 2,
     alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: theme.spacing.screen,
-    paddingBottom: theme.spacing.xxl,
+    paddingHorizontal: theme.space[6],
+    paddingBottom: theme.space[3],
   },
   backButton: {
     position: "absolute",
-    left: theme.spacing.xl,
+    left: theme.space[3],
     width: 44,
     height: 44,
     alignItems: "center",
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
   },
   cameraButton: {
     position: "absolute",
-    right: theme.spacing.xl,
+    right: theme.space[3],
     width: 44,
     height: 44,
     alignItems: "center",

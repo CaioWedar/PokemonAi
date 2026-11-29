@@ -12,7 +12,7 @@ import Animated, {
 import styles from "./styles";
 
 export const CARD_HEIGHT = 50;
-export const ITEM_GAP = theme.spacing.xl;
+export const ITEM_GAP = theme.space[3];
 export const ITEM_SIZE = CARD_HEIGHT + ITEM_GAP;
 
 type CircularListItemProps = {

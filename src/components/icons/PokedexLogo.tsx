@@ -6,14 +6,14 @@ type PokedexLogoProps = {
   height?: number | string;
 };
 
-const INK = theme.colors.text.primary;
-const RED = theme.colors.brand.pokedexRed;
-const RED_DARK = theme.colors.brand.pokedexDarkRed;
-const YELLOW = theme.colors.brand.pokemonYellow;
-const BLUE = theme.colors.brand.pokemonBlue;
-const GREEN = theme.colors.statBar.good;
-const WHITE = theme.colors.background.primary;
-const PIXEL = theme.fonts.family.pixel;
+const INK = theme.color.ink;
+const RED = theme.color.brand.red;
+const RED_DARK = theme.color.brand.redDark;
+const YELLOW = theme.color.brand.yellow;
+const BLUE = theme.color.brand.blue;
+const GREEN = theme.color.stat.good;
+const WHITE = theme.color.surface.base;
+const PIXEL = theme.typography.family.pixel;
 
 const VIEW_WIDTH = 224;
 const VIEW_HEIGHT = 72;

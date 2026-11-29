@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: theme.colors.brand.pokedexRed,
+    backgroundColor: theme.color.brand.red,
     justifyContent: "center",
     alignItems: "center",
   },

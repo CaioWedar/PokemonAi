@@ -18,7 +18,7 @@ function Header() {
   const { isTransitioning, startHomeTransition } = usePokeballTransition();
   const showBackButton = pathname === "/details";
   const showCameraButton = pathname === "/";
-  const sideButtonTop = insets.top + theme.spacing.sm;
+  const sideButtonTop = insets.top + theme.space[1];
 
   const handleBack = useCallback(() => {
     if (isTransitioning) {
@@ -60,7 +60,7 @@ function Header() {
           onPress={handleBack}
           style={[styles.backButton, { top: sideButtonTop }]}
         >
-          <BackArrow color={theme.colors.brand.pokedexRed} />
+          <BackArrow color={theme.color.brand.red} />
         </Pressable>
       ) : null}
       <PokedexLogo />

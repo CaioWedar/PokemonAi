@@ -10,7 +10,7 @@ type ArrowLeftProps = {
 export default function ArrowLeft({
   width = 24,
   height = 24,
-  color = theme.colors.text.primary,
+  color = theme.color.text.primary,
 }: ArrowLeftProps) {
   return (
     <Svg width={width} height={height} viewBox="0 0 24 24" fill="none">

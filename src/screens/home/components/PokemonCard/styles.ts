@@ -6,18 +6,18 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    gap: theme.spacing.lg,
-    borderRadius: theme.radii.pill,
+    gap: theme.space[2],
+    borderRadius: theme.radius.pill,
     borderWidth: 2,
-    borderColor: theme.colors.border.primary,
+    borderColor: theme.color.brand.red,
     width: "100%",
     height: 50,
-    paddingHorizontal: theme.spacing.xl,
-    backgroundColor: theme.colors.background.primary,
+    paddingHorizontal: theme.space[3],
+    backgroundColor: theme.color.surface.base,
   },
   selectedCard: {
-    borderColor: theme.colors.border.primary,
-    backgroundColor: theme.colors.state.selected,
+    borderColor: theme.color.brand.red,
+    backgroundColor: theme.color.surface.selected,
   },
   icon: {
     width: 32,
@@ -27,14 +27,13 @@ const styles = StyleSheet.create({
     opacity: 0.35,
   },
   textNotFound: {
-    color: theme.colors.state.unknown,
+    color: theme.color.text.muted,
   },
   textFound: {
-    color: theme.colors.text.primary,
+    color: theme.color.text.primary,
   },
   text: {
-    fontFamily: theme.fonts.family.regular,
-    fontSize: theme.fonts.size.lg,
+    ...theme.typography.system.body,
     textTransform: "capitalize",
   },
 });

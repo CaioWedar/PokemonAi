@@ -8,7 +8,7 @@ import {
 export const MAX_BASE_STAT = 150;
 
 export function getStatBarColor(baseStat: number): string {
-  const { statBar } = theme.colors;
+  const statBar = theme.color.stat;
 
   if (baseStat < 50) return statBar.veryLow;
   if (baseStat < 90) return statBar.belowAverage;

@@ -69,7 +69,7 @@ function PokemonDetails() {
   const pokemonImageUrl = pokeApiId ? getGen5AnimatedSpriteUrl(pokeApiId) : "";
 
   const accentColor =
-    getPokemonTypeColor(types[0]?.name) ?? theme.colors.border.primary;
+    getPokemonTypeColor(types[0]?.name) ?? theme.color.brand.red;
 
   const hasDescription = Boolean(description);
   const hasEvolution = Boolean(evolution && pokeApiId);
@@ -79,7 +79,7 @@ function PokemonDetails() {
   const scrollContentStyle = useMemo(
     () => [
       styles.scrollContent,
-      { paddingBottom: Math.max(insets.bottom, theme.spacing.xxxl) },
+      { paddingBottom: Math.max(insets.bottom, theme.space[4]) },
     ],
     [insets.bottom],
   );

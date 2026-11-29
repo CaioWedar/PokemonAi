@@ -10,7 +10,7 @@ type BackArrowProps = {
 export default function BackArrow({
   width = 28,
   height = 28,
-  color = theme.colors.brand.pokedexRed,
+  color = theme.color.brand.red,
 }: BackArrowProps) {
   return (
     <Svg width={width} height={height} viewBox="0 0 45.58 45.58" fill="none">

@@ -9,7 +9,7 @@ import styles from "./styles";
 function EvolutionArrow() {
   return (
     <View style={styles.arrow}>
-      <ArrowLeft width={18} height={18} color={theme.colors.background.dark} />
+      <ArrowLeft width={18} height={18} color={theme.color.ink} />
     </View>
   );
 }

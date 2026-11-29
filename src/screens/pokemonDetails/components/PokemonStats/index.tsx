@@ -9,9 +9,9 @@ const STAT_LABELS: Record<string, string> = {
   hp: "HP",
   attack: "ATK",
   defense: "DEF",
-  "special-attack": "SpA",
-  "special-defense": "SpD",
-  speed: "SPD",
+  "special-attack": "SPA",
+  "special-defense": "SPD",
+  speed: "SPE",
 };
 
 type PokemonStatsProps = {

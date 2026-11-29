@@ -138,9 +138,9 @@ export default function Recognition() {
       accessibilityLabel="Close camera"
       hitSlop={8}
       onPress={handleClose}
-      style={[styles.closeButton, { top: insets.top + theme.spacing.sm }]}
+      style={[styles.closeButton, { top: insets.top + theme.space[1] }]}
     >
-      <BackArrow color={theme.colors.text.inverse} />
+      <BackArrow color={theme.color.text.inverse} />
     </Pressable>
   );
 
@@ -175,7 +175,7 @@ export default function Recognition() {
   if (device == null) {
     return withCloseButton(
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color={theme.colors.brand.pokedexRed} />
+        <ActivityIndicator size="large" color={theme.color.brand.red} />
         <Text style={styles.message}>Starting camera...</Text>
       </View>,
     );
@@ -184,7 +184,7 @@ export default function Recognition() {
   if (plugin.state === "loading") {
     return withCloseButton(
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color={theme.colors.brand.pokedexRed} />
+        <ActivityIndicator size="large" color={theme.color.brand.red} />
         <Text style={styles.message}>Loading model...</Text>
       </View>,
     );

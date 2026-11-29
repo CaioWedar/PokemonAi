@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: theme.spacing.xl,
+    marginBottom: theme.space[3],
   },
 });
 
