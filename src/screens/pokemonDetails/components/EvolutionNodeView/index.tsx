@@ -35,6 +35,7 @@ function EvolutionNodeView({
       name={item.name}
       isCurrent={currentPokemonId === item.id}
       onPress={onPokemonPress}
+      color={color}
     />
   );
 

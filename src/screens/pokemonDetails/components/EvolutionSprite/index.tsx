@@ -11,6 +11,7 @@ type EvolutionSpriteProps = {
   name: string;
   isCurrent: boolean;
   onPress: (pokeApiId: number) => void;
+  color: string;
 };
 
 function formatSpeciesName(name: string) {
@@ -25,6 +26,7 @@ export default function EvolutionSprite({
   name,
   isCurrent,
   onPress,
+  color,
 }: EvolutionSpriteProps) {
   const { isPokemonKnown } = useRecognizedPokemon();
   const isKnown = isPokemonKnown(id);
@@ -47,7 +49,9 @@ export default function EvolutionSprite({
           contentFit="contain"
         />
       </View>
-      <View style={[styles.underline, isCurrent && styles.underlineCurrent]} />
+      <View
+        style={[styles.underline, isCurrent && { backgroundColor: color }]}
+      />
       <Text
         numberOfLines={1}
         style={[styles.label, isCurrent && styles.labelCurrent]}

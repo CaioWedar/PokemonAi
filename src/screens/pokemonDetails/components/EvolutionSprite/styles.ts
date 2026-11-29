@@ -22,9 +22,6 @@ const styles = StyleSheet.create({
     borderRadius: theme.border.width.thick,
     backgroundColor: "transparent",
   },
-  underlineCurrent: {
-    backgroundColor: theme.color.brand.red,
-  },
   sprite: {
     width: EVOLUTION_SPRITE_SIZE,
     height: EVOLUTION_SPRITE_SIZE,
