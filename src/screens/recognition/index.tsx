@@ -5,6 +5,7 @@ import { usePokemonRecognition } from "@Hooks/usePokemonRecognition";
 import { useRecognizedPokemon } from "@Providers/recognizedPokemon";
 import { DISPLAY_THRESHOLD } from "@Services/recognition/recognitionService";
 import theme from "@Style/theme";
+import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
 import {
   type ReactNode,
@@ -116,6 +117,8 @@ export default function Recognition() {
         params: { id: String(pokeApiId) },
       });
     };
+
+    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
     void (async () => {
       await markPokemonRecognized(pokeApiId);

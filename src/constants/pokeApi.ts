@@ -29,3 +29,8 @@ export function getPokemonSpeciesApiUrl(pokeApiId: number): string {
 export function getItemSpriteUrl(itemName: string): string {
   return `${ITEM_SPRITE_BASE_URL}/${itemName}.png`;
 }
+
+/** Default front sprite (96 px), used for trainer avatars. */
+export function getPokemonSpriteUrl(pokeApiId: number): string {
+  return `${SPRITES_BASE_URL}/pokemon/${pokeApiId}.png`;
+}

@@ -7,6 +7,7 @@ import Header from "@Components/Header";
 import TabBar from "@Components/TabBar";
 import { PokeballTransitionProvider } from "@Providers/pokeballTransition";
 import { RecognizedPokemonProvider } from "@Providers/recognizedPokemon";
+import { TrainerProvider } from "@Providers/trainer";
 import theme from "@Style/theme";
 import { Slot } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -52,13 +53,15 @@ export default function AppLayout() {
   if (apiLoaded && animationFinished && fontsReady) {
     return (
       <RecognizedPokemonProvider>
-        <PokeballTransitionProvider>
-          <View style={styles.appShell}>
-            <Slot />
-            <Header />
-            <TabBar />
-          </View>
-        </PokeballTransitionProvider>
+        <TrainerProvider>
+          <PokeballTransitionProvider>
+            <View style={styles.appShell}>
+              <Slot />
+              <Header />
+              <TabBar />
+            </View>
+          </PokeballTransitionProvider>
+        </TrainerProvider>
       </RecognizedPokemonProvider>
     );
   }

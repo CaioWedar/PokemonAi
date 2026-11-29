@@ -11,6 +11,7 @@ import {
 import { POKEDEX_LIST } from "@Constants/pokemon";
 import { usePokemonDetails } from "@Hooks/usePokemonDetails";
 import { useRecognizedPokemon } from "@Providers/recognizedPokemon";
+import { formatDate } from "@Utils/formatDate";
 import DetailsHero from "@Screens/pokemonDetails/components/DetailsHero";
 import EvolutionLine from "@Screens/pokemonDetails/components/EvolutionLine";
 import PokemonStats from "@Screens/pokemonDetails/components/PokemonStats";
@@ -52,7 +53,7 @@ function PokemonDetails() {
     return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
   }, [params.id]);
 
-  const { pokedexList } = useRecognizedPokemon();
+  const { pokedexList, getCapture } = useRecognizedPokemon();
   const entry = pokedexList.find((pokemon) => pokemon.pokeApiId === pokeApiId);
   const isLocked = entry != null && !entry.isPokemonKnown;
   const name =
@@ -91,6 +92,7 @@ function PokemonDetails() {
   }
 
   const ability = details?.abilities.find((item) => !item.isHidden);
+  const capturedAt = getCapture(pokeApiId)?.capturedAt;
 
   return (
     <View style={styles.container}>
@@ -178,7 +180,9 @@ function PokemonDetails() {
               <Panel outlineColor={heroColor} dashed>
                 <PixelText variant="title">Your capture</PixelText>
                 <Text style={styles.captureText}>
-                  You discovered {name} with the camera.
+                  {capturedAt
+                    ? `You discovered ${name} with the camera on ${formatDate(capturedAt)}.`
+                    : `You discovered ${name} with the camera.`}
                 </Text>
               </Panel>
             ) : null}
