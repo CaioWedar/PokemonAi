@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useCallback, useMemo } from "react";
-import { View } from "react-native";
+import { ScrollView } from "react-native";
 
 import EvolutionNodeView from "@Screens/pokemonDetails/components/EvolutionNodeView";
 import {
@@ -64,13 +64,17 @@ function EvolutionLine({ evolution, currentPokemonId }: EvolutionLineProps) {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.content}
+    >
       <EvolutionNodeView
         node={root}
         currentPokemonId={currentPokemonId}
         onPokemonPress={handlePokemonPress}
       />
-    </View>
+    </ScrollView>
   );
 }
 

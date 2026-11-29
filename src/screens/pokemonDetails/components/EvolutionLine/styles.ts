@@ -1,9 +1,9 @@
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
-  container: {
-    width: "100%",
-    alignItems: "center",
+  // Centered when it fits, scrolls sideways when it does not.
+  content: {
+    flexGrow: 1,
     justifyContent: "center",
   },
 });
