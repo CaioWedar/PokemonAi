@@ -17,16 +17,9 @@ const styles = StyleSheet.create({
     color: theme.color.text.primary,
     ...theme.typography.pixel.number,
   },
-  track: {
+  bar: {
     flex: 1,
-    height: 10,
-    borderRadius: theme.radius.sm,
-    backgroundColor: theme.color.surface.selected,
-    overflow: "hidden",
-  },
-  fill: {
-    height: "100%",
-    borderRadius: theme.radius.sm,
+    width: "auto",
   },
   value: {
     width: 32,

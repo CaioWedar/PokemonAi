@@ -52,6 +52,8 @@ Setup:
 | `overlay/soft`                                                         | `#000000` @ 50%                                           | Camera buttons                                 |
 | `stat/very-low` · `below-average` · `good` · `excellent` · `legendary` | `#E3350D` · `#F5A623` · `#4CAF50` · `#2A75BB` · `#9B59B6` | Stat bars (< 50, < 90, < 120, < 150, ≥ 150)    |
 
+**Camera (Scan)** — `color/camera/background · panel · text-subtle · border-muted · detection-label`: the dark camera screen keeps its own tokens until its redesign.
+
 **Pokémon types** — `color/type/<name>`:
 
 |                    |                  |                  |                  |                    |                 |
@@ -161,5 +163,5 @@ The reference mockup is the one approved in the planning conversation, with the 
 
 1. Build pages 1–3 in Figma following this doc.
 2. Connect the Figma connector in Claude and share the file link. Claude reads the variables (`get_variable_defs`) and components (`get_design_context`, `get_screenshot`) and lists any divergences from this spec.
-3. `src/style/theme.ts` is regenerated from the Figma variables, the components are implemented, and a dev-only `/design-system` screen shows every component so it can be compared side by side with Figma.
+3. `src/style/theme.ts` mirrors the Figma variables, the components live in `src/components/`, and the dev-only `/design-system` route (open `pokedexai://design-system` on a dev build) shows every component so it can be compared side by side with Figma.
 4. A token change starts in Figma and is mirrored to code in the same PR.

@@ -1,3 +1,4 @@
+import ProgressBar from "@Components/ProgressBar";
 import { buildPokemonStatBars } from "@Utils/pokemonStats";
 import { PokemonApiStat } from "@Types/stats";
 import { useMemo } from "react";
@@ -32,17 +33,11 @@ function PokemonStats({ apiStats }: PokemonStatsProps) {
           <Text style={styles.label}>
             {STAT_LABELS[stat.name] ?? stat.name}
           </Text>
-          <View style={styles.track}>
-            <View
-              style={[
-                styles.fill,
-                {
-                  width: `${stat.percentage}%`,
-                  backgroundColor: stat.color,
-                },
-              ]}
-            />
-          </View>
+          <ProgressBar
+            progress={stat.percentage / 100}
+            color={stat.color}
+            style={styles.bar}
+          />
           <Text style={styles.value}>{stat.baseStat}</Text>
         </View>
       ))}

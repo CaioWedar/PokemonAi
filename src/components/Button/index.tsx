@@ -1,21 +1,55 @@
-import { Text, TouchableOpacity } from "react-native";
+import { ReactNode } from "react";
+import { Pressable, StyleProp, Text, ViewStyle } from "react-native";
+
 import styles from "./styles";
 
+type ButtonVariant = "primary" | "secondary" | "ghost";
+type ButtonSize = "md" | "lg";
+
 type ButtonProps = {
+  title: string;
   onPress?: () => void;
-  title?: string;
-  customStyles?: object;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  disabled?: boolean;
+  icon?: ReactNode;
+  style?: StyleProp<ViewStyle>;
 };
 
-function Button({ onPress, title, customStyles }: ButtonProps) {
+const VARIANT_STYLES = {
+  primary: [styles.primary, styles.primaryPressed, styles.textPrimary],
+  secondary: [styles.secondary, styles.secondaryPressed, styles.textSecondary],
+  ghost: [styles.ghost, styles.ghostPressed, styles.textSecondary],
+} as const;
+
+export default function Button({
+  title,
+  onPress,
+  variant = "primary",
+  size = "md",
+  disabled = false,
+  icon,
+  style,
+}: ButtonProps) {
+  const [container, pressed, text] = VARIANT_STYLES[variant];
+
   return (
-    <TouchableOpacity
-      style={customStyles || styles.buttonContainer}
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
       onPress={onPress}
+      style={({ pressed: isPressed }) => [
+        styles.base,
+        size === "lg" ? styles.sizeLg : styles.sizeMd,
+        container,
+        isPressed && pressed,
+        disabled && styles.disabled,
+        style,
+      ]}
     >
-      <Text style={styles.text}>{title}</Text>
-    </TouchableOpacity>
+      {icon}
+      <Text style={[styles.text, text]}>{title}</Text>
+    </Pressable>
   );
 }
-
-export default Button;
