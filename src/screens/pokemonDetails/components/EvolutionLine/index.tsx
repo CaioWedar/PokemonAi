@@ -8,7 +8,7 @@ import {
 } from "@Types/evolution";
 import { useRouter } from "expo-router";
 import { useCallback, useMemo } from "react";
-import { ScrollView } from "react-native";
+import { View } from "react-native";
 
 import styles from "./styles";
 
@@ -17,6 +17,7 @@ const GEN1_MAX_ID = 151;
 type EvolutionLineProps = {
   evolution: EvolutionChainResponse;
   currentPokemonId?: number;
+  color: string;
 };
 
 function getSpeciesId(url: string): number {
@@ -50,7 +51,11 @@ function toEvolutionNode(link: EvolutionChainLink): EvolutionNode | null {
   };
 }
 
-function EvolutionLine({ evolution, currentPokemonId }: EvolutionLineProps) {
+function EvolutionLine({
+  evolution,
+  currentPokemonId,
+  color,
+}: EvolutionLineProps) {
   const router = useRouter();
 
   const root = useMemo(
@@ -74,17 +79,14 @@ function EvolutionLine({ evolution, currentPokemonId }: EvolutionLineProps) {
   }
 
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.content}
-    >
+    <View style={styles.container}>
       <EvolutionNodeView
         node={root}
         currentPokemonId={currentPokemonId}
         onPokemonPress={handlePokemonPress}
+        color={color}
       />
-    </ScrollView>
+    </View>
   );
 }
 

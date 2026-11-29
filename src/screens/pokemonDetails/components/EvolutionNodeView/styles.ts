@@ -14,11 +14,16 @@ const SPRITE_DROP =
 
 const styles = StyleSheet.create({
   row: {
+    width: "100%",
     flexDirection: "row",
     alignItems: "flex-start",
   },
   spriteInRow: {
     marginTop: SPRITE_DROP,
+  },
+  stepSlot: {
+    flex: 1,
+    alignItems: "center",
   },
   split: {
     alignItems: "center",

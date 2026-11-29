@@ -22,7 +22,7 @@ export default function EvolutionArrow({
       <Path
         d="M2 7H14.5V2.5L25.5 10L14.5 17.5V13H2Z"
         fill={color}
-        stroke={theme.color.ink}
+        stroke={color}
         strokeWidth={2}
         strokeLinejoin="round"
       />

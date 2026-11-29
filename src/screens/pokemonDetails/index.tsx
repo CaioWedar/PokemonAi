@@ -167,6 +167,7 @@ function PokemonDetails() {
                 <EvolutionLine
                   evolution={details.evolution}
                   currentPokemonId={pokeApiId}
+                  color={heroColor}
                 />
               </Panel>
             ) : null}

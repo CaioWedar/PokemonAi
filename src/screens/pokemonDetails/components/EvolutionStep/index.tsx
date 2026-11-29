@@ -11,6 +11,7 @@ import styles from "./styles";
 type EvolutionStepProps = {
   method: EvolutionMethod | null;
   direction?: "right" | "down";
+  color: string;
 };
 
 function formatItemName(item: string) {
@@ -53,19 +54,15 @@ function MethodLabel({ method }: { method: EvolutionMethod | null }) {
 export default function EvolutionStep({
   method,
   direction = "right",
+  color,
 }: EvolutionStepProps) {
   return (
-    <View
-      style={[
-        styles.container,
-        direction === "right" ? styles.right : styles.down,
-      ]}
-    >
+    <View style={[styles.container, direction === "down" && styles.down]}>
       <View style={styles.label}>
         <MethodLabel method={method} />
       </View>
       <View style={direction === "down" ? styles.rotateDown : undefined}>
-        <EvolutionArrow />
+        <EvolutionArrow color={color} />
       </View>
     </View>
   );

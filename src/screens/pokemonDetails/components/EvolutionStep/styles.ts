@@ -10,9 +10,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: theme.space[1],
   },
-  right: {
-    paddingHorizontal: theme.space[1] / 2,
-  },
   down: {
     paddingVertical: theme.space[1],
   },
