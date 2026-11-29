@@ -29,6 +29,7 @@ function buildPokedexList(recognizedIds: Set<number>): PokedexPokemon[] {
     return {
       ...pokemon,
       isPokemonKnown: startsKnown || unlockedByRecognition,
+      isDiscovered: unlockedByRecognition,
     };
   });
 }

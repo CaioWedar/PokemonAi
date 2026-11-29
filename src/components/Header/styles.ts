@@ -1,6 +1,10 @@
 import theme from "@Style/theme";
 import { StyleSheet } from "react-native";
 
+export const HEADER_LOGO_HEIGHT = 48;
+/** Header height below the status bar inset. */
+export const HEADER_CONTENT_HEIGHT = HEADER_LOGO_HEIGHT + theme.space[3];
+
 const styles = StyleSheet.create({
   container: {
     width: "100%",

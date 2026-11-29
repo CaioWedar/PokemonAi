@@ -80,6 +80,7 @@ function CircularListItem({
         pokeApiId={item.pokeApiId}
         pokemonName={item.name}
         isPokemonKnown={item.isPokemonKnown}
+        isDiscovered={item.isDiscovered}
         isCardSelected={isSelected}
         onClick={() => onPress(item)}
       />

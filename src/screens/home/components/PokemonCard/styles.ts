@@ -8,15 +8,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: theme.space[2],
     borderRadius: theme.radius.pill,
-    borderWidth: 2,
+    borderWidth: theme.border.width.default,
     borderColor: theme.color.brand.red,
     width: "100%",
     height: 50,
-    paddingHorizontal: theme.space[3],
+    paddingLeft: theme.space[2],
+    paddingRight: theme.space[3],
     backgroundColor: theme.color.surface.base,
   },
   selectedCard: {
-    borderColor: theme.color.brand.red,
     backgroundColor: theme.color.surface.selected,
   },
   icon: {
@@ -26,15 +26,15 @@ const styles = StyleSheet.create({
   iconUnknown: {
     opacity: 0.35,
   },
-  textNotFound: {
-    color: theme.color.text.muted,
+  texts: {
+    flex: 1,
   },
-  textFound: {
+  name: {
+    ...theme.typography.system.body,
     color: theme.color.text.primary,
   },
-  text: {
-    ...theme.typography.system.body,
-    textTransform: "capitalize",
+  nameUnknown: {
+    color: theme.color.text.muted,
   },
 });
 
