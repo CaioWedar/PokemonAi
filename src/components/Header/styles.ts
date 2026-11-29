@@ -19,15 +19,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space[6],
     paddingBottom: theme.space[3],
   },
-  backButton: {
-    position: "absolute",
-    left: theme.space[3],
-    width: 44,
-    height: 44,
-    alignItems: "center",
-    justifyContent: "center",
-    zIndex: 1,
-  },
 });
 
 export default styles;

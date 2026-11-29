@@ -27,6 +27,15 @@ const styles = StyleSheet.create({
     color: theme.color.text.primary,
     ...theme.typography.system.caption,
   },
+  totalRow: {
+    marginTop: theme.space[1],
+    paddingTop: theme.space[2],
+    borderTopWidth: theme.border.width.thin,
+    borderTopColor: theme.color.border.subtle,
+  },
+  totalValue: {
+    fontWeight: "700",
+  },
 });
 
 export default styles;

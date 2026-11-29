@@ -22,6 +22,8 @@ type PokemonStatsProps = {
 function PokemonStats({ apiStats }: PokemonStatsProps) {
   const { stats } = useMemo(() => buildPokemonStatBars(apiStats), [apiStats]);
 
+  const total = stats.reduce((sum, stat) => sum + stat.baseStat, 0);
+
   if (stats.length === 0) {
     return null;
   }
@@ -41,6 +43,11 @@ function PokemonStats({ apiStats }: PokemonStatsProps) {
           <Text style={styles.value}>{stat.baseStat}</Text>
         </View>
       ))}
+      <View style={[styles.row, styles.totalRow]}>
+        <Text style={styles.label}>TOT</Text>
+        <View style={styles.bar} />
+        <Text style={[styles.value, styles.totalValue]}>{total}</Text>
+      </View>
     </View>
   );
 }
