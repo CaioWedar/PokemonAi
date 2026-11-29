@@ -56,11 +56,6 @@ function TabButton({
   );
 }
 
-/**
- * Bottom navigation: Pokédex · Scan · Trainer. Rendered by the app shell on
- * the tab routes only; Scan opens the camera on top instead of being a tab,
- * so the camera never stays mounted in the background.
- */
 export default function TabBar() {
   const pathname = usePathname();
   const router = useRouter();

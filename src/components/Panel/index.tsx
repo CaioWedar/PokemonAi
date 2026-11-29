@@ -6,7 +6,6 @@ import styles from "./styles";
 
 type PanelProps = {
   children: ReactNode;
-  /** Outline color: `ink` by default, or a Pokémon type color. */
   outlineColor?: string;
   dashed?: boolean;
   style?: StyleProp<ViewStyle>;

@@ -4,7 +4,6 @@ import { StyleProp, Text, View, ViewStyle } from "react-native";
 import styles from "./styles";
 
 type TypeBadgeProps = {
-  /** PokeAPI type name, e.g. "ghost". */
   type: string;
   size?: "sm" | "md";
   style?: StyleProp<ViewStyle>;

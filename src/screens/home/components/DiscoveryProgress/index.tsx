@@ -11,14 +11,9 @@ import { View } from "react-native";
 import styles from "./styles";
 
 type DiscoveryProgressProps = {
-  /** The Pokémon the camera can recognize, in dex order. */
   discoverable: PokedexPokemon[];
 };
 
-/**
- * "DISCOVERED 2/5": how many of the model's Pokémon were found with the
- * camera. The total follows the model, so it grows when it learns new classes.
- */
 function DiscoveryProgress({ discoverable }: DiscoveryProgressProps) {
   const total = discoverable.length;
   const found = discoverable.filter((pokemon) => pokemon.isDiscovered).length;
@@ -41,7 +36,6 @@ function DiscoveryProgress({ discoverable }: DiscoveryProgressProps) {
           <Image
             key={pokemon.id}
             source={{ uri: getGen5IconUrl(pokemon.pokeApiId) }}
-            // Undiscovered ones show as an ink silhouette.
             tintColor={pokemon.isDiscovered ? undefined : theme.color.ink}
             style={[styles.icon, !pokemon.isDiscovered && styles.iconLocked]}
             contentFit="contain"

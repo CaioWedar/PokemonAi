@@ -50,7 +50,6 @@ function MethodLabel({ method }: { method: EvolutionMethod | null }) {
   }
 }
 
-/** Arrow between two stages with how the evolution happens on top of it. */
 export default function EvolutionStep({
   method,
   direction = "right",

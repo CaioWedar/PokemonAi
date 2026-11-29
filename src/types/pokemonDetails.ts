@@ -7,7 +7,6 @@ export type PokemonAbility = {
   isHidden: boolean;
 };
 
-/** Everything the Details screen shows, already mapped from the PokeAPI. */
 export type PokemonDetails = {
   pokeApiId: number;
   genus: string;

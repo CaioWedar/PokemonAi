@@ -21,8 +21,6 @@ export default function AppLayout() {
   const [apiLoaded, setApiLoaded] = useState(false);
   const [animationFinished, setAnimationFinished] = useState(false);
   const lottieRef = useRef<LottieView>(null);
-  // The pixel font is part of the design system (titles, numbers, logo).
-  // If it fails to load we still open the app with the system font.
   const [fontsLoaded, fontError] = useFonts({ PressStart2P_400Regular });
   const fontsReady = fontsLoaded || fontError != null;
 
@@ -31,7 +29,6 @@ export default function AppLayout() {
       try {
         lottieRef.current?.play(0, 160);
 
-        // Enforce a 2s minimum splash so it doesn't flash too quickly
         await new Promise((resolve) => setTimeout(resolve, 2000));
       } catch (error) {
         console.error("Failed to load data:", error);

@@ -167,7 +167,6 @@ export type PokedexPokemon = {
   pokeApiId: number;
   name: string;
   isPokemonKnown: boolean;
-  /** Recognized with the camera (only the model Pokémon can be). */
   isDiscovered: boolean;
 };
 
@@ -179,7 +178,6 @@ export const POKEDEX_LIST: PokedexPokemon[] = GEN1_POKEMON_NAMES.map(
       id: String(pokeApiId),
       pokeApiId,
       name,
-      // Only the model's 5 start unknown; the rest already appear in the list.
       isPokemonKnown: !MODEL_RECOGNIZABLE_POKEMON_IDS.has(pokeApiId),
       isDiscovered: false,
     };

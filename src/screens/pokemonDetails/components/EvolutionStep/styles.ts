@@ -2,7 +2,6 @@ import theme from "@Style/theme";
 import { StyleSheet } from "react-native";
 
 export const METHOD_ICON_SIZE = 24;
-// Same height for every label so arrows stay aligned in a row.
 const LABEL_HEIGHT = METHOD_ICON_SIZE;
 
 const styles = StyleSheet.create({

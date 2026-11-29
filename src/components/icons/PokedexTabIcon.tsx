@@ -6,7 +6,6 @@ type PokedexTabIconProps = {
   color?: string;
 };
 
-/** Tiny Pokédex device (shell, lens, LED) used in the TabBar. */
 export default function PokedexTabIcon({
   size = 24,
   color = theme.color.text.muted,

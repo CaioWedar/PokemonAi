@@ -5,7 +5,6 @@ type PokeballMarkProps = {
   size?: number;
 };
 
-/** Small Pokéball shown next to Pokémon discovered with the camera. */
 export default function PokeballMark({ size = 16 }: PokeballMarkProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 16 16">

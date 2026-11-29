@@ -16,7 +16,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  // Marks the Pokémon being viewed.
   underline: {
     width: 28,
     height: theme.border.width.thick,

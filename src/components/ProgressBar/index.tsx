@@ -10,11 +10,9 @@ import Animated, {
 import styles from "./styles";
 
 type ProgressBarProps = {
-  /** 0 to 1. */
   progress: number;
   size?: "sm" | "md";
   color?: string;
-  /** Grow from 0 when mounted and ease to new values. */
   animated?: boolean;
   style?: StyleProp<ViewStyle>;
 };

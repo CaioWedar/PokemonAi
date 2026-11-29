@@ -18,7 +18,6 @@ function generateTrainerId() {
   return String(Math.floor(Math.random() * 100000)).padStart(5, "0");
 }
 
-/** Local trainer profile (no backend yet): name, avatar, ID, start date. */
 export default function TrainerProvider({ children }: TrainerProviderProps) {
   const [trainer, setTrainer] = useState<TrainerProfile | null>(null);
   const [isReady, setIsReady] = useState(false);

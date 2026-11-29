@@ -35,7 +35,6 @@ function buildPokedexList(recognizedIds: Set<number>): PokedexPokemon[] {
   });
 }
 
-// Newest first; undated (migrated) captures go last.
 function sortNewestFirst(captures: Capture[]): Capture[] {
   return [...captures].sort((a, b) =>
     (b.capturedAt ?? "").localeCompare(a.capturedAt ?? ""),

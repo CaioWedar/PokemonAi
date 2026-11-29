@@ -71,10 +71,6 @@ function SwatchRow({ swatches }: { swatches: Swatch[] }) {
   );
 }
 
-/**
- * Dev-only catalogue of every design-system component, to compare side by
- * side with the Figma file (pages "1 · Foundations" and "2 · Components").
- */
 export default function DesignSystem() {
   const insets = useSafeAreaInsets();
   const [search, setSearch] = useState("");

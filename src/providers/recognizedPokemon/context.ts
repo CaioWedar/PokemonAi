@@ -4,7 +4,6 @@ import { createContext, useContext } from "react";
 
 export type RecognizedPokemonContextValue = {
   pokedexList: PokedexPokemon[];
-  /** Camera captures, newest first. */
   captures: Capture[];
   isReady: boolean;
   markPokemonRecognized: (pokeApiId: number) => Promise<void>;

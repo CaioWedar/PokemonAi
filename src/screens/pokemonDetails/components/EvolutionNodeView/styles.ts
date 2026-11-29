@@ -20,7 +20,6 @@ const styles = StyleSheet.create({
   spriteInRow: {
     marginTop: SPRITE_DROP,
   },
-  // Split evolutions (Eevee): parent on top, each branch below it.
   split: {
     alignItems: "center",
   },

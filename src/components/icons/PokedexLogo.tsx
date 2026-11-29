@@ -18,14 +18,8 @@ const PIXEL = theme.typography.family.pixel;
 const VIEW_WIDTH = 224;
 const VIEW_HEIGHT = 72;
 
-/**
- * "Device" logo (option A in the Figma "Logo explorations" board): a tiny
- * Pokédex — red shell, blue lens, three LEDs — next to the pixel wordmark
- * with a hard ink offset and an "AI.SCAN" LCD strip.
- *
- * `textLength` pins each word's width so the layout holds even if the pixel
- * font hasn't loaded and the system font is used instead.
- */
+// textLength pins each word width so the layout holds if the pixel font
+// has not loaded and the system font is used instead.
 export default function PokedexLogo({
   height = 48,
   width = (Number(height) * VIEW_WIDTH) / VIEW_HEIGHT,
@@ -38,7 +32,6 @@ export default function PokedexLogo({
       accessibilityRole="image"
       accessibilityLabel="Pokédex AI"
     >
-      {/* Device: hard shadow, shell, lens, LEDs, speaker */}
       <Rect x={4} y={6} width={64} height={64} rx={14} fill={INK} />
       <Rect
         x={1.75}
@@ -102,7 +95,6 @@ export default function PokedexLogo({
         strokeWidth={2}
       />
 
-      {/* Wordmark with hard ink offset */}
       <Text
         x={80}
         y={34}
@@ -126,7 +118,6 @@ export default function PokedexLogo({
         POKEDEX
       </Text>
 
-      {/* LCD strip */}
       <Rect x={78} y={40} width={86} height={26} rx={6} fill={INK} />
       <Text
         x={85}

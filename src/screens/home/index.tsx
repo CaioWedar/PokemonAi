@@ -61,7 +61,6 @@ function Home() {
     [pokedexList],
   );
 
-  // Keep the selection inside the visible list (search/filter can remove it).
   useEffect(() => {
     setIsCardSelected((current) => {
       if (filteredList.length === 0) {
@@ -76,7 +75,6 @@ function Home() {
     });
   }, [filteredList]);
 
-  // A new search or filter starts the list from the top.
   useEffect(() => {
     listRef.current?.scrollToOffset({ offset: 0, animated: false });
     scrollY.value = 0;

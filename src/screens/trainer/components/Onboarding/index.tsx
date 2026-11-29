@@ -9,7 +9,6 @@ import { Pressable, Text, TextInput, View } from "react-native";
 
 import styles from "./styles";
 
-// Classic partner Pokémon to pick as the trainer's avatar.
 export const AVATAR_OPTIONS = [25, 1, 4, 7, 133, 39];
 const MAX_NAME_LENGTH = 16;
 
@@ -17,7 +16,6 @@ type OnboardingProps = {
   onStart: (name: string, avatarId: number) => void;
 };
 
-/** First visit to the Trainer tab: pick a name and an avatar. */
 export default function Onboarding({ onStart }: OnboardingProps) {
   const [name, setName] = useState("");
   const [avatarId, setAvatarId] = useState(AVATAR_OPTIONS[0]);

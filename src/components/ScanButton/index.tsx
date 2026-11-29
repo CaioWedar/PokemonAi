@@ -15,7 +15,6 @@ const STROKE = theme.border.width.thick;
 const CENTER = SCAN_BUTTON_SIZE / 2;
 const RADIUS = CENTER - STROKE / 2;
 
-/** 64 px Pokéball that opens the camera. Sits in the middle of the TabBar. */
 export default function ScanButton({
   onPress,
   disabled = false,
@@ -42,7 +41,6 @@ export default function ScanButton({
           height={SCAN_BUTTON_SIZE}
           viewBox={`0 0 ${SCAN_BUTTON_SIZE} ${SCAN_BUTTON_SIZE}`}
         >
-          {/* Bottom half (white) and top half (red) */}
           <Circle
             cx={CENTER}
             cy={CENTER}
@@ -55,7 +53,6 @@ export default function ScanButton({
             } ${CENTER} Z`}
             fill={pressed ? theme.color.brand.redDark : theme.color.brand.red}
           />
-          {/* Outline and band */}
           <Circle
             cx={CENTER}
             cy={CENTER}
@@ -69,7 +66,6 @@ export default function ScanButton({
             stroke={INK}
             strokeWidth={STROKE}
           />
-          {/* 18 px center button */}
           <Circle
             cx={CENTER}
             cy={CENTER}

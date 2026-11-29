@@ -9,16 +9,9 @@ type EvolutionNodeViewProps = {
   node: EvolutionNode;
   currentPokemonId?: number;
   onPokemonPress: (pokeApiId: number) => void;
-  /** Set when this node sits to the right of an arrow in a row. */
   inRow?: boolean;
 };
 
-/**
- * Draws a node and everything it evolves into.
- *  - one evolution: side by side, A ➜ B ➜ C
- *  - several (Eevee): parent on top, one ⬇ per evolution in a row below,
- *    each arrow labelled with how it evolves (level, stone, trade…).
- */
 function EvolutionNodeView({
   node,
   currentPokemonId,

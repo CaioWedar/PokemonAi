@@ -6,7 +6,6 @@ type TrainerIconProps = {
   color?: string;
 };
 
-/** Trainer silhouette with a cap, used in the TabBar. */
 export default function TrainerIcon({
   size = 24,
   color = theme.color.text.muted,

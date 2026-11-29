@@ -3,7 +3,6 @@ import theme from "@Style/theme";
 import { StyleSheet } from "react-native";
 
 export const TAB_BAR_HEIGHT = 64;
-// How far the ScanButton rises above the bar's top edge.
 const SCAN_BUTTON_LIFT = theme.space[6];
 
 const styles = StyleSheet.create({

@@ -12,7 +12,6 @@ import { ScrollView } from "react-native";
 
 import styles from "./styles";
 
-// The app covers the first generation only.
 const GEN1_MAX_ID = 151;
 
 type EvolutionLineProps = {

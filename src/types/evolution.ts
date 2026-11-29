@@ -1,4 +1,3 @@
-/** How a Pokémon evolves into the next stage (what the arrow shows). */
 export type EvolutionMethod =
   | { kind: "level"; level: number }
   | { kind: "item"; item: string }
@@ -9,7 +8,6 @@ export type EvolutionMethod =
 export type EvolutionNode = {
   id: number;
   name: string;
-  /** How this node evolves from its parent; null for the first stage. */
   method: EvolutionMethod | null;
   evolvesTo: EvolutionNode[];
 };

@@ -12,7 +12,6 @@ type TrainerCardProps = {
   trainer: TrainerProfile;
 };
 
-/** The games' trainer card: red strip, avatar, name, ID and start date. */
 export default function TrainerCard({ trainer }: TrainerCardProps) {
   return (
     <View style={styles.card}>

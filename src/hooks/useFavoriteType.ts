@@ -2,10 +2,6 @@ import { fetchPokemonDetails } from "@Services/api/pokemonDetails";
 import type { Capture } from "@Types/capture";
 import { useEffect, useState } from "react";
 
-/**
- * Most common type among the trainer's captures (ties keep the type seen
- * first). Uses the cached PokeAPI details; null while loading or empty.
- */
 export function useFavoriteType(captures: Capture[]) {
   const [favoriteType, setFavoriteType] = useState<string | null>(null);
   const idsKey = captures.map((capture) => capture.pokeApiId).join(",");

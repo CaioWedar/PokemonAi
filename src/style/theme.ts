@@ -1,10 +1,5 @@
-/**
- * Design tokens — code mirror of the Figma file (see docs/design-system.md).
- * Names map 1:1 to the Figma variables: `color/brand/red` → `theme.color.brand.red`,
- * `space/4` → `theme.space[4]`, `radius/lg` → `theme.radius.lg`.
- *
- * This is the only file allowed to contain raw color values.
- */
+// Mirrors the Figma variables (docs/design-system.md). The only file allowed
+// to contain raw color values.
 import type { TextStyle } from "react-native";
 
 const color = {
@@ -45,7 +40,6 @@ const color = {
     excellent: "#2A75BB",
     legendary: "#9B59B6",
   },
-  // Dark camera screen (Scan). Redesigned in a later delivery.
   camera: {
     background: "#000000",
     panel: "#121212",
@@ -75,7 +69,6 @@ const color = {
   },
 } as const;
 
-/** 4 px grid: `space/1` = 4 … `space/8` = 32. */
 const space = {
   1: 4,
   2: 8,
@@ -102,7 +95,6 @@ const border = {
   },
 } as const;
 
-/** Durations in ms. */
 const motion = {
   fast: 220,
   base: 450,
@@ -111,7 +103,6 @@ const motion = {
 } as const;
 
 const fontFamily = {
-  // Loaded in src/app/_layout.tsx via @expo-google-fonts/press-start-2p.
   pixel: "PressStart2P_400Regular",
   system: undefined, // platform default (Roboto / SF Pro)
 } as const;
@@ -125,7 +116,6 @@ function textStyle(
   return { fontFamily: family, fontSize, lineHeight, fontWeight };
 }
 
-/** Figma text styles. Spread them into a StyleSheet: `...theme.typography.system.body`. */
 const typography = {
   family: fontFamily,
   pixel: {
@@ -152,7 +142,6 @@ const theme = {
 
 export type PokemonTypeName = keyof typeof color.type;
 
-// Light type colors need dark text to stay readable.
 const LIGHT_TYPES: readonly PokemonTypeName[] = [
   "electric",
   "ice",
@@ -173,7 +162,6 @@ export function getPokemonTypeColor(typeName?: string): string | null {
   return key ? color.type[key] : null;
 }
 
-/** Text color to use on top of a type color (`text/inverse` or `ink`). */
 export function getTypeTextColor(typeName?: string): string {
   const key = toTypeName(typeName);
   return key && LIGHT_TYPES.includes(key) ? color.ink : color.text.inverse;

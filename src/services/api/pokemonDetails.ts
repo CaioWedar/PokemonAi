@@ -28,7 +28,6 @@ type SpeciesApiResponse = {
   evolution_chain?: { url: string } | null;
 };
 
-// Details never change, so one fetch per Pokémon per app session is enough.
 const cache = new Map<number, PokemonDetails>();
 
 async function fetchJson<T>(url: string): Promise<T> {
@@ -55,7 +54,6 @@ function mapTypes(apiTypes: PokemonApiTypeSlot[]): PokemonTypeBadge[] {
 }
 
 function cleanFlavorText(text: string): string {
-  // PokeAPI flavor text uses \f and \n as line breaks.
   return text.replace(/\s+/g, " ").trim();
 }
 
@@ -77,7 +75,6 @@ export async function fetchPokemonDetails(
     fetchJson<SpeciesApiResponse>(getPokemonSpeciesApiUrl(pokeApiId)),
   ]);
 
-  // The evolution chain is a nice-to-have: the screen still works without it.
   const evolution = species.evolution_chain?.url
     ? await fetchJson<EvolutionChainResponse>(
         species.evolution_chain.url,

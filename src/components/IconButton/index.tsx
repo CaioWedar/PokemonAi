@@ -4,11 +4,9 @@ import { Pressable, StyleProp, ViewStyle } from "react-native";
 import styles from "./styles";
 
 type IconButtonProps = {
-  /** A 24 px icon. */
   children: ReactNode;
   accessibilityLabel: string;
   onPress?: () => void;
-  /** `filled` puts the icon on a translucent dark circle (for use over the camera). */
   variant?: "plain" | "filled";
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;

@@ -13,7 +13,6 @@ export type PokemonApiStat = {
 export type PokemonStatBar = {
   name: string;
   baseStat: number;
-  /** Largura da barra: min((baseStat / 200) * 100, 100). */
   percentage: number;
   color: string;
 };

@@ -8,7 +8,6 @@ import styles from "./styles";
 
 type EvolutionSpriteProps = {
   id: number;
-  /** PokeAPI species name, e.g. "mr-mime". */
   name: string;
   isCurrent: boolean;
   onPress: (pokeApiId: number) => void;
@@ -21,7 +20,6 @@ function formatSpeciesName(name: string) {
     .join(" ");
 }
 
-/** One stage of the evolution line: icon (silhouette when locked) + name. */
 export default function EvolutionSprite({
   id,
   name,
@@ -44,7 +42,6 @@ export default function EvolutionSprite({
       <View style={styles.spriteFrame}>
         <Image
           source={{ uri: getGen5IconUrl(id) }}
-          // Locked Pokémon show as an ink silhouette.
           tintColor={isKnown ? undefined : theme.color.ink}
           style={[styles.sprite, !isKnown && styles.spriteUnknown]}
           contentFit="contain"

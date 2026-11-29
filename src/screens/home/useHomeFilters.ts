@@ -27,7 +27,6 @@ function matchesQuery(pokemon: PokedexPokemon, query: string) {
   return pokemon.isPokemonKnown && pokemon.name.toLowerCase().includes(query);
 }
 
-/** Search (name or number) and the All / Discovered / Unknown chips. */
 export function useHomeFilters(pokedexList: PokedexPokemon[]) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<HomeFilter>("All");

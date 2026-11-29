@@ -19,7 +19,6 @@ async function readJson(key: string): Promise<unknown> {
   return raw == null ? null : JSON.parse(raw);
 }
 
-/** Moves the old id list to the capture format (with no dates) once. */
 async function migrateLegacyIds(): Promise<Capture[]> {
   const legacy = await readJson(LEGACY_IDS_KEY);
   if (!Array.isArray(legacy)) return [];

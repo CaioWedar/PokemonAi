@@ -9,7 +9,6 @@ type EvolutionArrowProps = {
 const VIEW_WIDTH = 28;
 const VIEW_HEIGHT = 20;
 
-/** Chunky right arrow with an ink outline, in the logo's flat style. */
 export default function EvolutionArrow({
   width = VIEW_WIDTH,
   color = theme.color.brand.red,

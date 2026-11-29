@@ -15,16 +15,12 @@ type DetailsHeroProps = {
   genus?: string;
   spriteUrl: string;
   isKnown: boolean;
-  /** Main type color; the whole top area is filled with it. */
   backgroundColor: string;
-  /** `text/inverse` or `ink`, depending on how light the type color is. */
   foregroundColor: string;
   onBack: () => void;
-  /** Omit to hide the sound button. */
   onPlayCry?: () => void;
 };
 
-/** Top of the Details screen: back, cry, sprite, number, name and genus. */
 export default function DetailsHero({
   pokeApiId,
   name,

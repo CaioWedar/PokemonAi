@@ -8,7 +8,6 @@ import styles from "./styles";
 type EmptyStateProps = {
   title: string;
   body?: string;
-  /** 96 px illustration (silhouette, Pokéball…). */
   illustration?: ReactNode;
   actionTitle?: string;
   onAction?: () => void;
