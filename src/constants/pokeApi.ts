@@ -5,6 +5,8 @@ const API_BASE_URL = "https://pokeapi.co/api/v2";
 const GEN5_ICON_BASE_URL = `${SPRITES_BASE_URL}/pokemon/versions/generation-v/icons`;
 const GEN5_ANIMATED_SPRITE_BASE_URL = `${SPRITES_BASE_URL}/pokemon/versions/generation-v/black-white/animated`;
 
+const ITEM_SPRITE_BASE_URL = `${SPRITES_BASE_URL}/items`;
+
 export const UNKNOWN_POKEMON_SPRITE_URL = `${SPRITES_BASE_URL}/pokemon/0.png`;
 
 export function getGen5IconUrl(pokeApiId: number): string {
@@ -21,4 +23,9 @@ export function getPokemonApiUrl(pokeApiId: number): string {
 
 export function getPokemonSpeciesApiUrl(pokeApiId: number): string {
   return `${API_BASE_URL}/pokemon-species/${pokeApiId}`;
+}
+
+/** Item icon, e.g. "thunder-stone". */
+export function getItemSpriteUrl(itemName: string): string {
+  return `${ITEM_SPRITE_BASE_URL}/${itemName}.png`;
 }

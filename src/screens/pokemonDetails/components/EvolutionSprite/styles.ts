@@ -1,8 +1,8 @@
 import theme from "@Style/theme";
 import { StyleSheet } from "react-native";
 
-export const EVOLUTION_SPRITE_SIZE = 52;
-export const EVOLUTION_NODE_WIDTH = 76;
+export const EVOLUTION_SPRITE_SIZE = 48;
+export const EVOLUTION_NODE_WIDTH = 64;
 
 const styles = StyleSheet.create({
   node: {
@@ -13,18 +13,22 @@ const styles = StyleSheet.create({
   spriteFrame: {
     width: EVOLUTION_SPRITE_SIZE,
     height: EVOLUTION_SPRITE_SIZE,
-    borderRadius: theme.radius.pill,
     alignItems: "center",
     justifyContent: "center",
   },
-  spriteFrameCurrent: {
-    backgroundColor: theme.color.surface.muted,
-    borderWidth: theme.border.width.default,
-    borderColor: theme.color.ink,
+  // Marks the Pokémon being viewed.
+  underline: {
+    width: 28,
+    height: theme.border.width.thick,
+    borderRadius: theme.border.width.thick,
+    backgroundColor: "transparent",
+  },
+  underlineCurrent: {
+    backgroundColor: theme.color.brand.red,
   },
   sprite: {
-    width: 44,
-    height: 44,
+    width: EVOLUTION_SPRITE_SIZE,
+    height: EVOLUTION_SPRITE_SIZE,
   },
   spriteUnknown: {
     opacity: 0.35,

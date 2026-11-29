@@ -1,8 +1,7 @@
-import EvolutionArrow from "@Components/icons/EvolutionArrow";
 import EvolutionSprite from "@Screens/pokemonDetails/components/EvolutionSprite";
+import EvolutionStep from "@Screens/pokemonDetails/components/EvolutionStep";
 import { EvolutionNode } from "@Types/evolution";
-import { useState } from "react";
-import { type LayoutChangeEvent, View } from "react-native";
+import { View } from "react-native";
 
 import styles from "./styles";
 
@@ -10,72 +9,62 @@ type EvolutionNodeViewProps = {
   node: EvolutionNode;
   currentPokemonId?: number;
   onPokemonPress: (pokeApiId: number) => void;
+  /** Set when this node sits to the right of an arrow in a row. */
+  inRow?: boolean;
 };
 
 /**
- * Draws one node and everything it evolves into:
- *  - one evolution:  A ➜ B ➜ C
- *  - several (Eevee): A ─┬➜ B
- *                        ├➜ C
- *                        └➜ D
+ * Draws a node and everything it evolves into.
+ *  - one evolution: side by side, A ➜ B ➜ C
+ *  - several (Eevee): parent on top, one ⬇ per evolution in a row below,
+ *    each arrow labelled with how it evolves (level, stone, trade…).
  */
 function EvolutionNodeView({
   node,
   currentPokemonId,
   onPokemonPress,
+  inRow = false,
 }: EvolutionNodeViewProps) {
-  const [lastRowTop, setLastRowTop] = useState<number | null>(null);
-
+  const isLinear = node.evolvesTo.length === 1;
   const sprite = (
-    <EvolutionSprite
-      id={node.id}
-      name={node.name}
-      isCurrent={currentPokemonId === node.id}
-      onPress={onPokemonPress}
-    />
+    <View style={inRow || isLinear ? styles.spriteInRow : undefined}>
+      <EvolutionSprite
+        id={node.id}
+        name={node.name}
+        isCurrent={currentPokemonId === node.id}
+        onPress={onPokemonPress}
+      />
+    </View>
   );
 
   if (node.evolvesTo.length === 0) {
     return sprite;
   }
 
-  if (node.evolvesTo.length === 1) {
+  if (isLinear) {
+    const [child] = node.evolvesTo;
+
     return (
       <View style={styles.row}>
         {sprite}
-        <View style={styles.arrowSlot}>
-          <EvolutionArrow />
-        </View>
+        <EvolutionStep method={child.method} />
         <EvolutionNodeView
-          node={node.evolvesTo[0]}
+          node={child}
           currentPokemonId={currentPokemonId}
           onPokemonPress={onPokemonPress}
+          inRow
         />
       </View>
     );
   }
 
-  const lastIndex = node.evolvesTo.length - 1;
-  const handleLastRowLayout = (event: LayoutChangeEvent) =>
-    setLastRowTop(event.nativeEvent.layout.y);
-
   return (
-    <View style={styles.row}>
+    <View style={styles.split}>
       {sprite}
-      <View style={styles.stub} />
       <View style={styles.branches}>
-        {lastRowTop != null ? (
-          <View style={[styles.trunk, { height: lastRowTop }]} />
-        ) : null}
-        {node.evolvesTo.map((child, index) => (
-          <View
-            key={child.id}
-            style={styles.branchRow}
-            onLayout={index === lastIndex ? handleLastRowLayout : undefined}
-          >
-            <View style={styles.branchArrowSlot}>
-              <EvolutionArrow />
-            </View>
+        {node.evolvesTo.map((child) => (
+          <View key={child.id} style={styles.branch}>
+            <EvolutionStep method={child.method} direction="down" />
             <EvolutionNodeView
               node={child}
               currentPokemonId={currentPokemonId}

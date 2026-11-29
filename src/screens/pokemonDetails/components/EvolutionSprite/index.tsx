@@ -41,9 +41,7 @@ export default function EvolutionSprite({
       onPress={() => onPress(id)}
       style={({ pressed }) => [styles.node, pressed && styles.pressed]}
     >
-      <View
-        style={[styles.spriteFrame, isCurrent && styles.spriteFrameCurrent]}
-      >
+      <View style={styles.spriteFrame}>
         <Image
           source={{ uri: getGen5IconUrl(id) }}
           // Locked Pokémon show as an ink silhouette.
@@ -52,6 +50,7 @@ export default function EvolutionSprite({
           contentFit="contain"
         />
       </View>
+      <View style={[styles.underline, isCurrent && styles.underlineCurrent]} />
       <Text
         numberOfLines={1}
         style={[styles.label, isCurrent && styles.labelCurrent]}

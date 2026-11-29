@@ -1,15 +1,18 @@
+import EvolutionNodeView from "@Screens/pokemonDetails/components/EvolutionNodeView";
+import {
+  EvolutionApiDetail,
+  EvolutionChainLink,
+  EvolutionChainResponse,
+  EvolutionMethod,
+  EvolutionNode,
+} from "@Types/evolution";
 import { useRouter } from "expo-router";
 import { useCallback, useMemo } from "react";
 import { ScrollView } from "react-native";
 
-import EvolutionNodeView from "@Screens/pokemonDetails/components/EvolutionNodeView";
-import {
-  EvolutionChainLink,
-  EvolutionChainResponse,
-  EvolutionNode,
-} from "@Types/evolution";
 import styles from "./styles";
 
+// The app covers the first generation only.
 const GEN1_MAX_ID = 151;
 
 type EvolutionLineProps = {
@@ -22,6 +25,15 @@ function getSpeciesId(url: string): number {
   return match ? Number(match[1]) : 0;
 }
 
+function toMethod(detail?: EvolutionApiDetail): EvolutionMethod | null {
+  if (!detail) return null;
+  if (detail.item) return { kind: "item", item: detail.item.name };
+  if (detail.trigger.name === "trade") return { kind: "trade" };
+  if (detail.min_level) return { kind: "level", level: detail.min_level };
+  if (detail.min_happiness) return { kind: "friendship" };
+  return { kind: "other" };
+}
+
 function toEvolutionNode(link: EvolutionChainLink): EvolutionNode | null {
   const id = getSpeciesId(link.species.url);
 
@@ -29,14 +41,13 @@ function toEvolutionNode(link: EvolutionChainLink): EvolutionNode | null {
     return null;
   }
 
-  const evolvesTo = link.evolves_to
-    .map(toEvolutionNode)
-    .filter((node): node is EvolutionNode => node !== null);
-
   return {
     id,
     name: link.species.name,
-    evolvesTo,
+    method: toMethod(link.evolution_details[0]),
+    evolvesTo: link.evolves_to
+      .map(toEvolutionNode)
+      .filter((node): node is EvolutionNode => node !== null),
   };
 }
 
