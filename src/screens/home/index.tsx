@@ -30,7 +30,7 @@ import Animated, {
   useSharedValue,
 } from "react-native-reanimated";
 
-import styles from "./styles";
+import styles, { LIST_FADE } from "./styles";
 import { HOME_FILTERS, useHomeFilters } from "./useHomeFilters";
 import { useHomeTransition } from "./useHomeTransition";
 
@@ -223,6 +223,7 @@ function Home() {
               decelerationRate="fast"
               disableIntervalMomentum
               showsVerticalScrollIndicator={false}
+              fadingEdgeLength={LIST_FADE}
               keyboardShouldPersistTaps="handled"
               keyboardDismissMode="on-drag"
               removeClippedSubviews

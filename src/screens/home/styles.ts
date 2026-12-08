@@ -2,6 +2,7 @@ import theme from "@Style/theme";
 import { StyleSheet } from "react-native";
 
 export const SELECTED_COLUMN_WIDTH = 148;
+export const LIST_FADE = { start: theme.space[8] * 2, end: 0 };
 
 const styles = StyleSheet.create({
   container: {
