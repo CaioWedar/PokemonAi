@@ -47,14 +47,15 @@ export default function RecognizedPokemonProvider({
   const [captures, setCaptures] = useState<Capture[]>([]);
   const [isReady, setIsReady] = useState(false);
   const capturesRef = useRef(captures);
-  capturesRef.current = captures;
 
   useEffect(() => {
     let cancelled = false;
 
     loadCaptures().then((stored) => {
       if (!cancelled) {
-        setCaptures(sortNewestFirst(stored));
+        const sorted = sortNewestFirst(stored);
+        capturesRef.current = sorted;
+        setCaptures(sorted);
         setIsReady(true);
       }
     });

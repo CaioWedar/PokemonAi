@@ -1,5 +1,11 @@
 import theme from "@Style/theme";
-import { StyleProp, Text, TextProps, TextStyle } from "react-native";
+import {
+  StyleProp,
+  StyleSheet,
+  Text,
+  TextProps,
+  TextStyle,
+} from "react-native";
 
 type PixelTextVariant = keyof typeof theme.typography.pixel;
 
@@ -21,7 +27,8 @@ export default function PixelText({
       {...rest}
       style={[
         theme.typography.pixel[variant],
-        { color, textTransform: "uppercase" },
+        styles.uppercase,
+        { color },
         style,
       ]}
     >
@@ -29,3 +36,7 @@ export default function PixelText({
     </Text>
   );
 }
+
+const styles = StyleSheet.create({
+  uppercase: { textTransform: "uppercase" },
+});

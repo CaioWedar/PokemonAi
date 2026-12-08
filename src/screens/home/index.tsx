@@ -46,9 +46,11 @@ function Home() {
   const scrollY = useSharedValue(0);
   const listHeight = useSharedValue(0);
   const centerPaddingShared = useSharedValue(0);
-  const [isCardSelected, setIsCardSelected] = useState<PokedexPokemon | null>(
-    null,
-  );
+  const [pickedId, setPickedId] = useState<string | null>(null);
+  const isCardSelected =
+    filteredList.find((pokemon) => pokemon.id === pickedId) ??
+    filteredList[0] ??
+    null;
   const [centerPadding, setCenterPadding] = useState(0);
   const { animatedContentStyle, handleOpenDetails } =
     useHomeTransition(isCardSelected);
@@ -62,22 +64,8 @@ function Home() {
   );
 
   useEffect(() => {
-    setIsCardSelected((current) => {
-      if (filteredList.length === 0) {
-        return null;
-      }
-
-      return (
-        filteredList.find((pokemon) => pokemon.id === current?.id) ??
-        filteredList[0] ??
-        null
-      );
-    });
-  }, [filteredList]);
-
-  useEffect(() => {
     listRef.current?.scrollToOffset({ offset: 0, animated: false });
-    scrollY.value = 0;
+    scrollY.set(0);
   }, [filter, query, scrollY]);
 
   const listContentStyle = useMemo(
@@ -87,7 +75,7 @@ function Home() {
 
   const scrollHandler = useAnimatedScrollHandler({
     onScroll: (event) => {
-      scrollY.value = event.contentOffset.y;
+      scrollY.set(event.contentOffset.y);
     },
   });
 
@@ -104,15 +92,15 @@ function Home() {
     (event: LayoutChangeEvent) => {
       const { height } = event.nativeEvent.layout;
       const padding = Math.max(0, (height - CARD_HEIGHT) / 2);
-      listHeight.value = height;
-      centerPaddingShared.value = padding;
+      listHeight.set(height);
+      centerPaddingShared.set(padding);
       setCenterPadding(padding);
     },
     [centerPaddingShared, listHeight],
   );
 
   const handleCardPress = useCallback((item: PokedexPokemon) => {
-    setIsCardSelected(item);
+    setPickedId(item.id);
   }, []);
 
   const selectedId = isCardSelected?.id;

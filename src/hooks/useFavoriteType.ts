@@ -7,11 +7,8 @@ export function useFavoriteType(captures: Capture[]) {
   const idsKey = captures.map((capture) => capture.pokeApiId).join(",");
 
   useEffect(() => {
-    const ids = idsKey ? idsKey.split(",").map(Number) : [];
-    if (ids.length === 0) {
-      setFavoriteType(null);
-      return;
-    }
+    if (!idsKey) return;
+    const ids = idsKey.split(",").map(Number);
 
     let cancelled = false;
 
@@ -39,5 +36,5 @@ export function useFavoriteType(captures: Capture[]) {
     };
   }, [idsKey]);
 
-  return favoriteType;
+  return idsKey ? favoriteType : null;
 }

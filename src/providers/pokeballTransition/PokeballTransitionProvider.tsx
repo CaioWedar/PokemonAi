@@ -36,7 +36,7 @@ export default function PokeballTransitionProvider({
       return;
     }
 
-    progress.value = pathname === "/details" ? 1 : 0;
+    progress.set(pathname === "/details" ? 1 : 0);
   }, [isTransitioning, pathname, progress]);
 
   const startPokedexTransition = useCallback(
@@ -44,18 +44,20 @@ export default function PokeballTransitionProvider({
       setIsTransitioning(true);
       setShouldAnimatePokedexEntry(false);
 
-      progress.value = withTiming(
-        1,
-        {
-          duration: POKEDEX_TRANSITION_DURATION,
-          easing: Easing.out(Easing.cubic),
-        },
-        (finished) => {
-          if (finished) {
-            runOnJS(setIsTransitioning)(false);
-            runOnJS(onComplete)();
-          }
-        },
+      progress.set(
+        withTiming(
+          1,
+          {
+            duration: POKEDEX_TRANSITION_DURATION,
+            easing: Easing.out(Easing.cubic),
+          },
+          (finished) => {
+            if (finished) {
+              runOnJS(setIsTransitioning)(false);
+              runOnJS(onComplete)();
+            }
+          },
+        ),
       );
     },
     [progress],
@@ -66,18 +68,20 @@ export default function PokeballTransitionProvider({
       setIsTransitioning(true);
       setShouldAnimatePokedexEntry(true);
 
-      progress.value = withTiming(
-        0,
-        {
-          duration: POKEDEX_TRANSITION_DURATION,
-          easing: Easing.out(Easing.cubic),
-        },
-        (finished) => {
-          if (finished) {
-            runOnJS(setIsTransitioning)(false);
-            runOnJS(onComplete)();
-          }
-        },
+      progress.set(
+        withTiming(
+          0,
+          {
+            duration: POKEDEX_TRANSITION_DURATION,
+            easing: Easing.out(Easing.cubic),
+          },
+          (finished) => {
+            if (finished) {
+              runOnJS(setIsTransitioning)(false);
+              runOnJS(onComplete)();
+            }
+          },
+        ),
       );
     },
     [progress],

@@ -14,6 +14,7 @@ import {
   processModelOutput,
   type DetectionBox,
 } from "@Services/recognition/recognitionService";
+import pokedexModel from "@Assets/model/pokedex.tflite";
 import { useBundledTfliteModel } from "@Hooks/useBundledTfliteModel";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -23,10 +24,7 @@ export function usePokemonRecognition() {
   const device = useCameraDevice("back");
   const delegates = useMemo<TensorflowModelDelegate[]>(() => [], []);
 
-  const plugin = useBundledTfliteModel(
-    require("@Assets/model/pokedex.tflite"),
-    delegates,
-  );
+  const plugin = useBundledTfliteModel(pokedexModel, delegates);
   const model = plugin.state === "loaded" ? plugin.model : undefined;
 
   const inputShape = model?.inputs[0]?.shape ?? [1, 640, 640, 3];

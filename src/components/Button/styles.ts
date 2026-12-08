@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
     gap: theme.space[2],
     borderRadius: theme.radius.lg,
     borderWidth: theme.border.width.thick,
-    borderColor: "transparent",
+    borderColor: theme.color.transparent,
   },
   sizeMd: {
     paddingVertical: theme.space[3],
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.surface.selected,
   },
   ghost: {
-    backgroundColor: "transparent",
+    backgroundColor: theme.color.transparent,
   },
   ghostPressed: {
     backgroundColor: theme.color.surface.muted,

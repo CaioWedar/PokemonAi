@@ -19,7 +19,6 @@ export function useBundledTfliteModel(
 
   useEffect(() => {
     let isActive = true;
-    setPlugin({ model: undefined, state: "loading" });
 
     (async () => {
       try {
@@ -29,7 +28,11 @@ export function useBundledTfliteModel(
         if (isActive) setPlugin({ model, state: "loaded" });
       } catch (error) {
         if (isActive) {
-          setPlugin({ model: undefined, state: "error", error: error as Error });
+          setPlugin({
+            model: undefined,
+            state: "error",
+            error: error as Error,
+          });
         }
       }
     })();

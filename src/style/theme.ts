@@ -10,6 +10,7 @@ const color = {
     blue: "#2A75BB",
   },
   ink: "#1F1F1F",
+  transparent: "transparent",
   surface: {
     base: "#FFFFFF",
     muted: "#F5F5F5",

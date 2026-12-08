@@ -123,14 +123,16 @@ export default function Recognition() {
     void (async () => {
       await markPokemonRecognized(pokeApiId);
 
-      fadeOpacity.value = withTiming(
-        1,
-        { duration: RECOGNITION_FADE_OUT_DURATION },
-        (finished) => {
-          if (finished) {
-            runOnJS(goToDetails)();
-          }
-        },
+      fadeOpacity.set(
+        withTiming(
+          1,
+          { duration: RECOGNITION_FADE_OUT_DURATION },
+          (finished) => {
+            if (finished) {
+              runOnJS(goToDetails)();
+            }
+          },
+        ),
       );
     })();
   }, [detections, fadeOpacity, markPokemonRecognized, router]);

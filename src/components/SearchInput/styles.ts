@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space[3],
     borderRadius: theme.radius.md,
     borderWidth: theme.border.width.default,
-    borderColor: "transparent",
+    borderColor: theme.color.transparent,
     backgroundColor: theme.color.surface.muted,
   },
   focused: {

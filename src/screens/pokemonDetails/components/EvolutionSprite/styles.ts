@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     width: 28,
     height: theme.border.width.thick,
     borderRadius: theme.border.width.thick,
-    backgroundColor: "transparent",
+    backgroundColor: theme.color.transparent,
   },
   sprite: {
     width: EVOLUTION_SPRITE_SIZE,
