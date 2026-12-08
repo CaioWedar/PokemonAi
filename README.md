@@ -125,7 +125,8 @@ Splash screen in [`src/app/_layout.tsx`](src/app/_layout.tsx) using [`assets/ima
 
 - [x] **Foundation** — design system, tab navigation, new Pokédex, complete Details, local Trainer
 - [ ] Trainer onboarding (name and partner choice, parked)
-- [ ] Camera and "Captured!" screen redesign
+- [x] **Scanner** — Pokéball scanner rings, lock-on and "Captured!" screen
+- [ ] i18n — Portuguese (pt-BR) and English, following the device language
 - [ ] Model v2 — recognize more Gen 1 Pokémon
 - [ ] Type filter on the Pokédex
 - [ ] Backend sync
