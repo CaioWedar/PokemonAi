@@ -5,10 +5,8 @@ import PixelText from "@Components/PixelText";
 import PokemonImageCard from "@Components/PokemonImageCard";
 import SearchInput from "@Components/SearchInput";
 import { getGen5AnimatedSpriteUrl } from "@Constants/pokeApi";
-import {
-  MODEL_RECOGNIZABLE_POKEMON_IDS,
-  type PokedexPokemon,
-} from "@Constants/pokemon";
+import { type PokedexPokemon } from "@Constants/pokemon";
+import { useDiscoverablePokemon } from "@Hooks/useDiscoverablePokemon";
 import { useHeaderInset } from "@Hooks/useHeaderInset";
 import { useTabBarInset } from "@Hooks/useTabBarInset";
 import { useRecognizedPokemon } from "@Providers/recognizedPokemon";
@@ -16,7 +14,7 @@ import CircularListItem, {
   CARD_HEIGHT,
   ITEM_SIZE,
 } from "@Screens/home/components/CircularListItem";
-import DiscoveryProgress from "@Screens/home/components/DiscoveryProgress";
+import DiscoveryProgress from "@Components/DiscoveryProgress";
 import theme from "@Style/theme";
 import { formatDexNumber } from "@Utils/formatDexNumber";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -55,13 +53,7 @@ function Home() {
   const { animatedContentStyle, handleOpenDetails } =
     useHomeTransition(isCardSelected);
 
-  const discoverable = useMemo(
-    () =>
-      pokedexList.filter((pokemon) =>
-        MODEL_RECOGNIZABLE_POKEMON_IDS.has(pokemon.pokeApiId),
-      ),
-    [pokedexList],
-  );
+  const discoverable = useDiscoverablePokemon();
 
   useEffect(() => {
     listRef.current?.scrollToOffset({ offset: 0, animated: false });

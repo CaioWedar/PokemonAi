@@ -1,5 +1,8 @@
+import { ICON_BUTTON_SIZE } from "@Components/IconButton/styles";
 import theme from "@Style/theme";
 import { StyleSheet } from "react-native";
+
+const SLOT_HEIGHT = 64;
 
 const styles = StyleSheet.create({
   container: {
@@ -7,131 +10,81 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.camera.background,
   },
   camera: {
-    position: "absolute",
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-  },
-  overlayFill: {
-    position: "absolute",
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-  },
-  fadeOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: theme.color.surface.base,
-    zIndex: 10,
   },
-  closeButton: {
+  topBar: {
     position: "absolute",
-    left: theme.space[3],
-    width: 44,
-    height: 44,
+    top: 0,
+    left: 0,
+    right: 0,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: theme.space[4],
+  },
+  topBarSpacer: {
+    width: ICON_BUTTON_SIZE,
+  },
+  stage: {
+    flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 22,
-    backgroundColor: theme.color.overlay.soft,
-    zIndex: 20,
+  },
+  labelSlot: {
+    height: SLOT_HEIGHT,
+    justifyContent: "flex-end",
+    paddingBottom: theme.space[3],
+  },
+  label: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[2],
+    paddingVertical: theme.space[2],
+    paddingHorizontal: theme.space[3],
+    borderRadius: theme.radius.pill,
+    backgroundColor: theme.color.brand.red,
+  },
+  labelConfidence: {
+    ...theme.typography.system.caption,
+    color: theme.color.text.inverse,
+    opacity: 0.85,
+  },
+  hintSlot: {
+    height: SLOT_HEIGHT,
+    justifyContent: "flex-start",
+    paddingTop: theme.space[4],
+  },
+  hint: {
+    ...theme.typography.system.label,
+    color: theme.color.text.inverse,
+    textAlign: "center",
+    textShadowColor: theme.color.overlay.strong,
+    textShadowRadius: 6,
+  },
+  sheet: {
+    backgroundColor: theme.color.surface.base,
+    borderTopLeftRadius: theme.radius.xl * 2,
+    borderTopRightRadius: theme.radius.xl * 2,
+    paddingTop: theme.space[5],
+    paddingHorizontal: theme.space[4],
+    gap: theme.space[2],
+  },
+  sheetBody: {
+    ...theme.typography.system.body,
+    color: theme.color.text.secondary,
   },
   centered: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: theme.color.camera.panel,
-    gap: theme.space[3],
+    gap: theme.space[4],
     padding: theme.space[6],
+    backgroundColor: theme.color.camera.panel,
   },
   message: {
-    color: theme.color.camera.textSubtle,
     ...theme.typography.system.body,
-    textAlign: "center",
-  },
-  errorText: {
-    color: theme.color.status.danger,
-    ...theme.typography.system.heading,
-  },
-  detectionBox: {
-    position: "absolute",
-    borderWidth: 2,
-    borderColor: theme.color.brand.red,
-    borderRadius: theme.radius.sm,
-  },
-  detectionLabelWrap: {
-    position: "absolute",
-    top: -22,
-    left: 0,
-    backgroundColor: theme.color.camera.detectionLabel,
-    paddingHorizontal: theme.space[2],
-    paddingVertical: theme.space[1],
-    borderRadius: theme.radius.sm,
-  },
-  detectionLabel: {
-    color: theme.color.text.inverse,
-    ...theme.typography.system.caption,
-    fontWeight: "700",
-  },
-  overlay: {
-    position: "absolute",
-    bottom: 48,
-    left: 0,
-    right: 0,
-    alignItems: "center",
-  },
-  card: {
-    borderRadius: theme.radius.xl,
-    paddingVertical: theme.space[4],
-    paddingHorizontal: theme.space[8],
-    alignItems: "center",
-    borderWidth: 2,
-    minWidth: 220,
-  },
-  cardDetected: {
-    backgroundColor: theme.color.overlay.strong,
-    borderColor: theme.color.brand.red,
-  },
-  cardSearching: {
-    backgroundColor: theme.color.overlay.soft,
-    borderColor: theme.color.camera.borderMuted,
-  },
-  cardTitle: {
-    color: theme.color.status.danger,
-    ...theme.typography.system.label,
-    fontWeight: "700",
-    letterSpacing: 2,
-    textTransform: "uppercase",
-    marginBottom: theme.space[2],
-  },
-  cardPokemon: {
-    color: theme.color.text.inverse,
-    ...theme.typography.system.heading,
-    marginBottom: theme.space[1],
-    textAlign: "center",
-  },
-  cardConfidence: {
     color: theme.color.camera.textSubtle,
-    ...theme.typography.system.label,
-    fontWeight: "400",
     textAlign: "center",
-  },
-  cardDebug: {
-    color: theme.color.text.muted,
-    ...theme.typography.system.caption,
-    marginTop: theme.space[2],
-    textAlign: "center",
-  },
-  button: {
-    marginTop: theme.space[2],
-    backgroundColor: theme.color.brand.red,
-    paddingVertical: theme.space[3],
-    paddingHorizontal: theme.space[8],
-    borderRadius: theme.radius.lg,
-  },
-  buttonText: {
-    color: theme.color.text.inverse,
-    ...theme.typography.system.label,
   },
 });
 

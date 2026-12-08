@@ -1,271 +1,216 @@
-import { BackArrow } from "@Components/icons";
-import { RECOGNITION_FADE_OUT_DURATION } from "@Constants/animation";
-import { MODEL_LABEL_TO_POKEAPI_ID } from "@Constants/pokemon";
+import Button from "@Components/Button";
+import DiscoveryProgress from "@Components/DiscoveryProgress";
+import IconButton from "@Components/IconButton";
+import { CloseIcon } from "@Components/icons";
+import PixelText from "@Components/PixelText";
+import { MODEL_LABEL_TO_POKEAPI_ID, POKEDEX_LIST } from "@Constants/pokemon";
+import { useDiscoverablePokemon } from "@Hooks/useDiscoverablePokemon";
 import { usePokemonRecognition } from "@Hooks/usePokemonRecognition";
 import { useRecognizedPokemon } from "@Providers/recognizedPokemon";
-import { DISPLAY_THRESHOLD } from "@Services/recognition/recognitionService";
+import ScannerRings, {
+  type ScannerPhase,
+} from "@Screens/recognition/components/ScannerRings";
+import { LOCK_STREAK } from "@Services/recognition/recognitionService";
 import theme from "@Style/theme";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
-import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-import {
-  ActivityIndicator,
-  Linking,
-  Pressable,
-  Text,
-  View,
-} from "react-native";
-import Animated, {
-  runOnJS,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from "react-native-reanimated";
+import { type ReactNode, useCallback, useState } from "react";
+import { Linking, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Camera } from "react-native-vision-camera";
 
 import styles from "./styles";
 
-/**
- * How many inferences in a row must agree on the same Pokémon before it is
- * unlocked. With INFERENCE_INTERVAL_MS = 350 this is roughly one second.
- */
-const REQUIRED_CONSECUTIVE_DETECTIONS = 3;
+type Caught = {
+  pokeApiId: number;
+  name: string;
+  isNew: boolean;
+};
 
 export default function Recognition() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { markPokemonRecognized } = useRecognizedPokemon();
-  const hasNavigatedRef = useRef(false);
-  const streakRef = useRef<{ label: string; count: number } | null>(null);
-  const [isCameraActive, setIsCameraActive] = useState(true);
-  const fadeOpacity = useSharedValue(0);
+  const { markPokemonRecognized, getCapture } = useRecognizedPokemon();
+  const discoverable = useDiscoverablePokemon();
+  const [caught, setCaught] = useState<Caught | null>(null);
+
+  const handleLocked = useCallback(
+    (label: string) => {
+      const pokeApiId = MODEL_LABEL_TO_POKEAPI_ID[label];
+      if (pokeApiId == null) return;
+
+      const name =
+        POKEDEX_LIST.find((pokemon) => pokemon.pokeApiId === pokeApiId)?.name ??
+        label;
+      setCaught({ pokeApiId, name, isNew: getCapture(pokeApiId) == null });
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      void markPokemonRecognized(pokeApiId);
+    },
+    [getCapture, markPokemonRecognized],
+  );
+
   const {
     canRequestPermission,
-    debugInfo,
-    detections,
     device,
     frameOutput,
     hasPermission,
-    modelInfo,
+    lock,
     plugin,
     requestPermission,
-    statusText,
-  } = usePokemonRecognition();
-
-  const fadeStyle = useAnimatedStyle(() => ({
-    opacity: fadeOpacity.value,
-  }));
+  } = usePokemonRecognition({ onLocked: handleLocked });
 
   const handleClose = useCallback(() => {
-    if (hasNavigatedRef.current) {
-      return;
-    }
-
     if (router.canGoBack()) {
       router.back();
       return;
     }
-
     router.replace("/");
   }, [router]);
 
-  useEffect(() => {
-    if (hasNavigatedRef.current) {
-      return;
-    }
+  const handleCaught = useCallback(() => {
+    if (caught == null) return;
+    router.replace({
+      pathname: "/captured",
+      params: { id: String(caught.pokeApiId), new: caught.isNew ? "1" : "0" },
+    });
+  }, [caught, router]);
 
-    const bestDetection =
-      detections.length > 0
-        ? detections.reduce((best, current) =>
-            current.confidence > best.confidence ? current : best,
-          )
-        : null;
-
-    if (bestDetection == null || bestDetection.confidence < DISPLAY_THRESHOLD) {
-      streakRef.current = null;
-      return;
-    }
-
-    const pokeApiId = MODEL_LABEL_TO_POKEAPI_ID[bestDetection.label];
-
-    if (pokeApiId == null) {
-      streakRef.current = null;
-      return;
-    }
-
-    const streak = streakRef.current;
-    const count = streak?.label === bestDetection.label ? streak.count + 1 : 1;
-    streakRef.current = { label: bestDetection.label, count };
-
-    if (count < REQUIRED_CONSECUTIVE_DETECTIONS) {
-      return;
-    }
-
-    hasNavigatedRef.current = true;
-    setIsCameraActive(false);
-
-    const goToDetails = () => {
-      router.replace({
-        pathname: "/details",
-        params: { id: String(pokeApiId) },
-      });
-    };
-
-    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-
-    void (async () => {
-      await markPokemonRecognized(pokeApiId);
-
-      fadeOpacity.set(
-        withTiming(
-          1,
-          { duration: RECOGNITION_FADE_OUT_DURATION },
-          (finished) => {
-            if (finished) {
-              runOnJS(goToDetails)();
-            }
-          },
-        ),
-      );
-    })();
-  }, [detections, fadeOpacity, markPokemonRecognized, router]);
-
-  const closeButton = (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel="Close camera"
-      hitSlop={8}
-      onPress={handleClose}
-      style={[styles.closeButton, { top: insets.top + theme.space[1] }]}
-    >
-      <BackArrow color={theme.color.text.inverse} />
-    </Pressable>
-  );
-
-  const withCloseButton = (content: ReactNode) => (
-    <View style={styles.container}>
-      {content}
-      {closeButton}
+  const topBar = (
+    <View style={[styles.topBar, { paddingTop: insets.top + theme.space[2] }]}>
+      <IconButton
+        variant="filled"
+        accessibilityLabel="Close camera"
+        onPress={handleClose}
+      >
+        <CloseIcon color={theme.color.text.inverse} />
+      </IconButton>
+      <PixelText variant="title" color={theme.color.text.inverse}>
+        Scan
+      </PixelText>
+      <View style={styles.topBarSpacer} />
     </View>
   );
 
   if (!hasPermission) {
-    return withCloseButton(
-      <View style={styles.centered}>
-        <Text style={styles.errorText}>Camera blocked</Text>
-        <Text style={styles.message}>
-          Pokédex needs camera access to identify Pokémon.
-        </Text>
-        <Pressable
-          style={styles.button}
-          onPress={() =>
-            canRequestPermission ? requestPermission() : Linking.openSettings()
-          }
-        >
-          <Text style={styles.buttonText}>
-            {canRequestPermission ? "Allow camera" : "Open settings"}
+    return (
+      <View style={styles.container}>
+        <View style={styles.centered}>
+          <PixelText variant="title" color={theme.color.text.inverse}>
+            Camera blocked
+          </PixelText>
+          <Text style={styles.message}>
+            Pokédex needs camera access to identify Pokémon.
           </Text>
-        </Pressable>
-      </View>,
-    );
-  }
-
-  if (device == null) {
-    return withCloseButton(
-      <View style={styles.centered}>
-        <ActivityIndicator size="large" color={theme.color.brand.red} />
-        <Text style={styles.message}>Starting camera...</Text>
-      </View>,
-    );
-  }
-
-  if (plugin.state === "loading") {
-    return withCloseButton(
-      <View style={styles.centered}>
-        <ActivityIndicator size="large" color={theme.color.brand.red} />
-        <Text style={styles.message}>Loading model...</Text>
-      </View>,
+          <Button
+            title={canRequestPermission ? "Allow camera" : "Open settings"}
+            onPress={() =>
+              canRequestPermission
+                ? requestPermission()
+                : Linking.openSettings()
+            }
+          />
+        </View>
+        {topBar}
+      </View>
     );
   }
 
   if (plugin.state === "error") {
-    return withCloseButton(
-      <View style={styles.centered}>
-        <Text style={styles.errorText}>Failed to load TFLite model.</Text>
-        {__DEV__ ? (
-          <Text style={styles.message}>{String(plugin.error)}</Text>
-        ) : null}
-      </View>,
+    return (
+      <View style={styles.container}>
+        <View style={styles.centered}>
+          <PixelText variant="title" color={theme.color.text.inverse}>
+            Scanner unavailable
+          </PixelText>
+          <Text style={styles.message}>
+            {__DEV__
+              ? String(plugin.error)
+              : "The recognition model failed to load."}
+          </Text>
+        </View>
+        {topBar}
+      </View>
     );
   }
 
-  return withCloseButton(
-    <>
-      <Camera
-        style={styles.camera}
-        device={device}
-        outputs={[frameOutput]}
-        constraints={[{ fps: 15 }]}
-        isActive={isCameraActive}
-      />
+  const isReady = device != null && plugin.state === "loaded";
+  const phase: ScannerPhase = caught
+    ? "caught"
+    : lock && isReady
+      ? "locking"
+      : "searching";
 
-      <View style={styles.overlayFill} pointerEvents="none">
-        {detections.map((det, index) => (
-          <View
-            key={`${det.label}-${index}`}
-            style={[
-              styles.detectionBox,
-              {
-                left: `${det.x * 100}%`,
-                top: `${det.y * 100}%`,
-                width: `${det.width * 100}%`,
-                height: `${det.height * 100}%`,
-              },
-            ]}
-          >
-            <View style={styles.detectionLabelWrap}>
-              <Text style={styles.detectionLabel}>
-                {det.label} {(det.confidence * 100).toFixed(0)}%
+  let hint: string | null = "Point the camera at a Pokémon";
+  if (device == null) hint = "Starting camera…";
+  else if (plugin.state === "loading") hint = "Loading model…";
+  else if (phase !== "searching") hint = null;
+
+  let sheet: ReactNode = <DiscoveryProgress discoverable={discoverable} />;
+  if (phase === "locking" && lock) {
+    sheet = (
+      <>
+        <PixelText variant="title">Hold steady</PixelText>
+        <Text style={styles.sheetBody}>Locking on {lock.label}…</Text>
+      </>
+    );
+  } else if (phase === "caught" && caught) {
+    sheet = (
+      <>
+        <PixelText variant="title">Gotcha!</PixelText>
+        <Text style={styles.sheetBody}>
+          {caught.isNew
+            ? `${caught.name} was registered`
+            : `${caught.name} is already in your Pokédex`}
+        </Text>
+      </>
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      {device != null ? (
+        <Camera
+          style={styles.camera}
+          device={device}
+          outputs={[frameOutput]}
+          constraints={[{ fps: 15 }]}
+          isActive={caught == null}
+        />
+      ) : null}
+
+      {topBar}
+
+      <View style={styles.stage}>
+        <View style={styles.labelSlot}>
+          {phase === "locking" && lock ? (
+            <View style={styles.label}>
+              <PixelText variant="number" color={theme.color.text.inverse}>
+                {lock.label}
+              </PixelText>
+              <Text style={styles.labelConfidence}>
+                {Math.round(lock.confidence * 100)}%
               </Text>
             </View>
-          </View>
-        ))}
-      </View>
-
-      <View style={styles.overlay} pointerEvents="none">
-        <View
-          style={[
-            styles.card,
-            detections.length > 0 ? styles.cardDetected : styles.cardSearching,
-          ]}
-        >
-          <Text style={styles.cardTitle}>Pokédex AI</Text>
-          <Text style={styles.cardPokemon}>{statusText}</Text>
-          {detections.length > 0 && (
-            <Text style={styles.cardConfidence}>
-              {detections.map((d) => d.label).join(", ")}
-            </Text>
-          )}
-          {__DEV__ && debugInfo.length > 0 && (
-            <Text style={styles.cardDebug}>{debugInfo}</Text>
-          )}
-          {__DEV__ && modelInfo.length > 0 && (
-            <Text style={styles.cardDebug}>{modelInfo}</Text>
-          )}
+          ) : null}
+        </View>
+        <ScannerRings
+          phase={phase}
+          progress={lock ? lock.count / LOCK_STREAK : 0}
+          onCaught={handleCaught}
+        />
+        <View style={styles.hintSlot}>
+          {hint ? <Text style={styles.hint}>{hint}</Text> : null}
         </View>
       </View>
 
-      <Animated.View
-        pointerEvents="none"
-        style={[styles.fadeOverlay, fadeStyle]}
-      />
-    </>,
+      <View
+        style={[
+          styles.sheet,
+          { paddingBottom: insets.bottom + theme.space[4] },
+        ]}
+      >
+        {sheet}
+      </View>
+    </View>
   );
 }

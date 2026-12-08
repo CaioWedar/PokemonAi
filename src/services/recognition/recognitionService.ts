@@ -13,6 +13,8 @@ const IOU_THRESHOLD = 0.45;
 const MAX_CANDIDATES = 300;
 
 export const INFERENCE_INTERVAL_MS = 350;
+// Consecutive agreeing inferences needed to lock on (~1 s at 350 ms).
+export const LOCK_STREAK = 3;
 
 export type DetectionBox = {
   x: number;
