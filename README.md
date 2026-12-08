@@ -4,18 +4,43 @@ Expo / React Native Pokédex for Generation 1, with on-device Pokémon recogniti
 
 ## Getting started
 
+The project uses **Yarn 4** (`yarn.lock`). Camera, TFLite and audio need a native build, so Expo Go is not enough.
+
 ```bash
 yarn install
-yarn start
+yarn android        # builds and installs the dev client
+yarn start          # Metro for an already installed dev client
 ```
 
-For native builds:
+Checks: `yarn typecheck`, `yarn lint`, `yarn format:check`.
+
+### Standalone APK
 
 ```bash
-yarn android
-# or
-yarn ios
+npx expo prebuild --platform android
+cd android
+./gradlew app:assembleRelease -PreactNativeArchitectures=arm64-v8a
 ```
+
+Output: `android/app/build/outputs/apk/release/app-release.apk`. It is signed with the debug keystore — fine for sideloading, not for the Play Store.
+
+On Windows, keep the project in a short path (e.g. `C:\dev\PokemonAi`); deep paths break the native CMake/ninja build.
+
+## Screens
+
+| Route            | Screen                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| `/`              | Pokédex — discovery progress, search, All/Discovered/Unknown filters, circular list        |
+| `/details?id=`   | Details — type-colored hero, cry, types, height/weight/ability, evolution line, base stats |
+| `/trainer`       | Trainer — trainer card, discovery stats, recent captures (profile is a demo for now)       |
+| `/recognition`   | Camera scan, opened from the Pokéball button in the tab bar                                |
+| `/design-system` | Component showcase, dev builds only                                                        |
+
+Navigation is a root `<Slot />`; the header and the tab bar are rendered by [`src/app/_layout.tsx`](src/app/_layout.tsx) depending on the route, so the Pokéball transition layer can sit behind every screen.
+
+## Design system
+
+Figma is the source of truth. Tokens live in [`src/style/theme.ts`](src/style/theme.ts) (the only file allowed to hold raw colors) and shared components in `src/components`. See [`docs/design-system.md`](docs/design-system.md) and [`CONVENTIONS.md`](CONVENTIONS.md).
 
 ## Recognition
 
@@ -30,6 +55,7 @@ Camera frame → resize to 640×640 → pokedex.tflite (YOLO)
 
 - Model file: [`assets/model/pokedex.tflite`](assets/model/pokedex.tflite)
 - Inference hook: [`src/hooks/usePokemonRecognition.ts`](src/hooks/usePokemonRecognition.ts)
+- Model loading: [`src/hooks/useBundledTfliteModel.ts`](src/hooks/useBundledTfliteModel.ts) copies the bundled model to a local file first, because release builds can't read it straight from resources
 - Post-processing: [`src/services/recognition/recognitionService.ts`](src/services/recognition/recognitionService.ts)
 
 **Limitation:** recognition works best on images similar to the training dataset. Photos outside that domain often fail or score below the confidence threshold.
@@ -60,7 +86,7 @@ List building lives in [`RecognizedPokemonProvider`](src/providers/recognizedPok
 
 ### Persistence
 
-Recognized IDs are kept in memory (React Context `Set`) and persisted with AsyncStorage under `@pokedexai/recognized-pokemon-ids` ([`src/services/storage/recognizedPokemonStorage.ts`](src/services/storage/recognizedPokemonStorage.ts)). After a restart, previously unlocked Pokémon stay unlocked.
+Captures are stored with AsyncStorage as `{ pokeApiId, capturedAt }[]` under `@pokedexai/captures` ([`src/services/storage/recognizedPokemonStorage.ts`](src/services/storage/recognizedPokemonStorage.ts)). The older `@pokedexai/recognized-pokemon-ids` list is migrated once on first load. The trainer profile is stored under `@pokedexai/trainer`.
 
 ## Dataset
 
@@ -85,10 +111,22 @@ Splash screen in [`src/app/_layout.tsx`](src/app/_layout.tsx) using [`assets/ima
 
 ## Structure
 
-- `src/app` — routes (Expo Router)
-- `src/screens` — screens
-- `src/components` — UI
-- `src/services` / `src/hooks` — recognition
-- `src/providers` — recognized Pokémon state, transitions
+- `src/app` — routes (Expo Router), thin re-exports of screens
+- `src/screens/<name>` — screens with their own hooks and components
+- `src/components` — shared design-system components and icons
+- `src/hooks` — shared hooks (recognition, details, insets)
+- `src/providers` — captures, trainer profile, Pokéball transition
+- `src/services` — PokeAPI client, AsyncStorage, recognition post-processing
+- `src/style/theme.ts` — design tokens
 - `assets/model` — TFLite model
 - `assets/images/lottie` — Lottie assets
+
+## Roadmap
+
+- [x] **Foundation** — design system, tab navigation, new Pokédex, complete Details, local Trainer
+- [ ] Trainer onboarding (name and partner choice, parked)
+- [ ] Camera and "Captured!" screen redesign
+- [ ] Model v2 — recognize more Gen 1 Pokémon
+- [ ] Type filter on the Pokédex
+- [ ] Backend sync
+- [ ] Dark mode
