@@ -1,7 +1,4 @@
-import {
-  useTensorflowModel,
-  type TensorflowModelDelegate,
-} from "react-native-fast-tflite";
+import { type TensorflowModelDelegate } from "react-native-fast-tflite";
 import { useSharedValue } from "react-native-reanimated";
 import {
   useCameraDevice,
@@ -17,6 +14,7 @@ import {
   processModelOutput,
   type DetectionBox,
 } from "@Services/recognition/recognitionService";
+import { useBundledTfliteModel } from "@Hooks/useBundledTfliteModel";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 export function usePokemonRecognition() {
@@ -25,7 +23,7 @@ export function usePokemonRecognition() {
   const device = useCameraDevice("back");
   const delegates = useMemo<TensorflowModelDelegate[]>(() => [], []);
 
-  const plugin = useTensorflowModel(
+  const plugin = useBundledTfliteModel(
     require("@Assets/model/pokedex.tflite"),
     delegates,
   );
