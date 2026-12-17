@@ -4,9 +4,10 @@ import {
   type PokedexPokemon,
 } from "@Constants/pokemon";
 import {
-  loadRecognizedIds,
-  saveRecognizedIds,
-} from "@Services/recognizedPokemonStorage";
+  loadCaptures,
+  saveCaptures,
+} from "@Services/storage/recognizedPokemonStorage";
+import type { Capture } from "@Types/capture";
 import {
   type ReactNode,
   useCallback,
@@ -29,58 +30,72 @@ function buildPokedexList(recognizedIds: Set<number>): PokedexPokemon[] {
     return {
       ...pokemon,
       isPokemonKnown: startsKnown || unlockedByRecognition,
+      isDiscovered: unlockedByRecognition,
     };
   });
+}
+
+function sortNewestFirst(captures: Capture[]): Capture[] {
+  return [...captures].sort((a, b) =>
+    (b.capturedAt ?? "").localeCompare(a.capturedAt ?? ""),
+  );
 }
 
 export default function RecognizedPokemonProvider({
   children,
 }: RecognizedPokemonProviderProps) {
-  const [recognizedIds, setRecognizedIds] = useState<Set<number>>(new Set());
+  const [captures, setCaptures] = useState<Capture[]>([]);
   const [isReady, setIsReady] = useState(false);
-  const recognizedIdsRef = useRef(recognizedIds);
-  recognizedIdsRef.current = recognizedIds;
+  const capturesRef = useRef(captures);
 
   useEffect(() => {
     let cancelled = false;
 
-    async function hydrate() {
-      const ids = await loadRecognizedIds();
-
+    loadCaptures().then((stored) => {
       if (!cancelled) {
-        setRecognizedIds(new Set(ids));
+        const sorted = sortNewestFirst(stored);
+        capturesRef.current = sorted;
+        setCaptures(sorted);
         setIsReady(true);
       }
-    }
-
-    hydrate();
+    });
 
     return () => {
       cancelled = true;
     };
   }, []);
 
+  const recognizedIds = useMemo(
+    () => new Set(captures.map((capture) => capture.pokeApiId)),
+    [captures],
+  );
+
   const markPokemonRecognized = useCallback(async (pokeApiId: number) => {
-    if (recognizedIdsRef.current.has(pokeApiId)) {
+    const current = capturesRef.current;
+    if (current.some((capture) => capture.pokeApiId === pokeApiId)) {
       return;
     }
 
-    const next = new Set(recognizedIdsRef.current);
-    next.add(pokeApiId);
-    recognizedIdsRef.current = next;
-    setRecognizedIds(next);
-    await saveRecognizedIds([...next]);
+    const next = [
+      { pokeApiId, capturedAt: new Date().toISOString() },
+      ...current,
+    ];
+    capturesRef.current = next;
+    setCaptures(next);
+    await saveCaptures(next);
   }, []);
 
   const isPokemonKnown = useCallback(
-    (pokeApiId: number) => {
-      if (!MODEL_RECOGNIZABLE_POKEMON_IDS.has(pokeApiId)) {
-        return true;
-      }
-
-      return recognizedIds.has(pokeApiId);
-    },
+    (pokeApiId: number) =>
+      !MODEL_RECOGNIZABLE_POKEMON_IDS.has(pokeApiId) ||
+      recognizedIds.has(pokeApiId),
     [recognizedIds],
+  );
+
+  const getCapture = useCallback(
+    (pokeApiId: number) =>
+      captures.find((capture) => capture.pokeApiId === pokeApiId),
+    [captures],
   );
 
   const pokedexList = useMemo(
@@ -91,11 +106,20 @@ export default function RecognizedPokemonProvider({
   const contextValue = useMemo(
     () => ({
       pokedexList,
+      captures,
       isReady,
       markPokemonRecognized,
       isPokemonKnown,
+      getCapture,
     }),
-    [isPokemonKnown, isReady, markPokemonRecognized, pokedexList],
+    [
+      captures,
+      getCapture,
+      isPokemonKnown,
+      isReady,
+      markPokemonRecognized,
+      pokedexList,
+    ],
   );
 
   return (

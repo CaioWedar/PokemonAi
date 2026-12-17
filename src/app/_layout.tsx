@@ -1,7 +1,14 @@
 import PokeSplash from "@Assets/images/lottie/poke_splash.json";
+import {
+  PressStart2P_400Regular,
+  useFonts,
+} from "@expo-google-fonts/press-start-2p";
 import Header from "@Components/Header";
+import TabBar from "@Components/TabBar";
 import { PokeballTransitionProvider } from "@Providers/pokeballTransition";
 import { RecognizedPokemonProvider } from "@Providers/recognizedPokemon";
+import { TrainerProvider } from "@Providers/trainer";
+import theme from "@Style/theme";
 import { Slot } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import LottieView from "lottie-react-native";
@@ -13,15 +20,15 @@ SplashScreen.preventAutoHideAsync();
 export default function AppLayout() {
   const [apiLoaded, setApiLoaded] = useState(false);
   const [animationFinished, setAnimationFinished] = useState(false);
-  const [initialPokemons, setInitialPokemons] = useState<any[]>([]);
   const lottieRef = useRef<LottieView>(null);
+  const [fontsLoaded, fontError] = useFonts({ PressStart2P_400Regular });
+  const fontsReady = fontsLoaded || fontError != null;
 
   useEffect(() => {
     async function loadPokeData() {
       try {
         lottieRef.current?.play(0, 160);
 
-        // Enforce a 2s minimum splash so it doesn't flash too quickly
         await new Promise((resolve) => setTimeout(resolve, 2000));
       } catch (error) {
         console.error("Failed to load data:", error);
@@ -40,15 +47,18 @@ export default function AppLayout() {
     }
   }, [apiLoaded]);
 
-  if (apiLoaded && animationFinished) {
+  if (apiLoaded && animationFinished && fontsReady) {
     return (
       <RecognizedPokemonProvider>
-        <PokeballTransitionProvider>
-          <View style={styles.appShell}>
-            <Slot />
-            <Header />
-          </View>
-        </PokeballTransitionProvider>
+        <TrainerProvider>
+          <PokeballTransitionProvider>
+            <View style={styles.appShell}>
+              <Slot />
+              <Header />
+              <TabBar />
+            </View>
+          </PokeballTransitionProvider>
+        </TrainerProvider>
       </RecognizedPokemonProvider>
     );
   }
@@ -76,7 +86,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: "red",
+    backgroundColor: theme.color.brand.red,
     justifyContent: "center",
     alignItems: "center",
   },

@@ -4,47 +4,50 @@ import { StyleSheet } from "react-native";
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    flexDirection: "column",
-    alignItems: "center",
-    paddingHorizontal: theme.spacing.xl,
-    marginTop: theme.spacing.gigantic,
   },
   scroll: {
     flex: 1,
-    width: "100%",
   },
-  scrollContent: {
-    width: "100%",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: theme.spacing.xxxl,
-  },
-  pokemonSprite: {
-    width: 180,
-    height: 180,
+  body: {
+    paddingHorizontal: theme.space[4],
+    paddingTop: theme.space[4],
+    gap: theme.space[4],
   },
   typesRow: {
     flexDirection: "row",
-    alignItems: "center",
     justifyContent: "center",
-    gap: theme.spacing.lg,
+    gap: theme.space[2],
   },
-  typeBadge: {
-    height: 32,
-    width: 100,
+  metrics: {
+    flexDirection: "row",
+    gap: theme.space[2],
   },
-  infoPanel: {
-    width: "100%",
-    backgroundColor: theme.colors.background.primary,
-    borderWidth: 2,
-    borderRadius: theme.radii.lg,
-    padding: theme.spacing.xl,
-    gap: theme.spacing.xxl,
+  description: {
+    ...theme.typography.system.body,
+    color: theme.color.text.primary,
   },
-  separator: {
-    height: 2,
-    width: "100%",
-    alignSelf: "stretch",
+  captureText: {
+    ...theme.typography.system.body,
+    color: theme.color.text.secondary,
+  },
+  skeletonBody: {
+    paddingHorizontal: theme.space[4],
+    paddingTop: theme.space[4],
+    gap: theme.space[4],
+  },
+  skeletonRow: {
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: theme.space[2],
+  },
+  lockedMessage: {
+    ...theme.typography.system.body,
+    color: theme.color.text.secondary,
+    textAlign: "center",
+  },
+  centered: {
+    flex: 1,
+    justifyContent: "center",
   },
 });
 

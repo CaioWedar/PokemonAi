@@ -1,7 +1,4 @@
-import {
-  useTensorflowModel,
-  type TensorflowModelDelegate,
-} from "react-native-fast-tflite";
+import { type TensorflowModelDelegate } from "react-native-fast-tflite";
 import { useSharedValue } from "react-native-reanimated";
 import {
   useCameraDevice,
@@ -12,23 +9,36 @@ import { useResizer } from "react-native-vision-camera-resizer";
 import { runOnJS } from "react-native-worklets";
 
 import {
+  DISPLAY_THRESHOLD,
   INFERENCE_INTERVAL_MS,
+  LOCK_STREAK,
   prepareModelInput,
   processModelOutput,
   type DetectionBox,
-} from "@Services/recognitionService";
-import { useCallback, useEffect, useMemo, useState } from "react";
+} from "@Services/recognition/recognitionService";
+import pokedexModel from "@Assets/model/pokedex.tflite";
+import { useBundledTfliteModel } from "@Hooks/useBundledTfliteModel";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-export function usePokemonRecognition() {
+export type RecognitionLock = {
+  label: string;
+  confidence: number;
+  count: number;
+};
+
+type UsePokemonRecognitionOptions = {
+  onLocked?: (label: string) => void;
+};
+
+export function usePokemonRecognition({
+  onLocked,
+}: UsePokemonRecognitionOptions = {}) {
   const { hasPermission, requestPermission, canRequestPermission } =
     useCameraPermission();
   const device = useCameraDevice("back");
   const delegates = useMemo<TensorflowModelDelegate[]>(() => [], []);
 
-  const plugin = useTensorflowModel(
-    require("@Assets/model/pokedex.tflite"),
-    delegates,
-  );
+  const plugin = useBundledTfliteModel(pokedexModel, delegates);
   const model = plugin.state === "loaded" ? plugin.model : undefined;
 
   const inputShape = model?.inputs[0]?.shape ?? [1, 640, 640, 3];
@@ -44,6 +54,9 @@ export function usePokemonRecognition() {
   const [detections, setDetections] = useState<DetectionBox[]>([]);
   const [statusText, setStatusText] = useState("Looking for Pokémon...");
   const [debugInfo, setDebugInfo] = useState("");
+  const [lock, setLock] = useState<RecognitionLock | null>(null);
+  const streakRef = useRef<{ label: string; count: number } | null>(null);
+  const isLockedRef = useRef(false);
   const lastInferenceAt = useSharedValue(0);
 
   const { resizer } = useResizer({
@@ -66,8 +79,33 @@ export function usePokemonRecognition() {
       setDetections(items);
       setStatusText(status);
       setDebugInfo(debug);
+      if (isLockedRef.current) return;
+
+      const best = items.reduce<DetectionBox | null>(
+        (top, item) =>
+          item.confidence >= DISPLAY_THRESHOLD &&
+          (top == null || item.confidence > top.confidence)
+            ? item
+            : top,
+        null,
+      );
+      if (best == null) {
+        streakRef.current = null;
+        setLock(null);
+        return;
+      }
+
+      const previous = streakRef.current;
+      const count = previous?.label === best.label ? previous.count + 1 : 1;
+      streakRef.current = { label: best.label, count };
+      setLock({ label: best.label, confidence: best.confidence, count });
+
+      if (count >= LOCK_STREAK) {
+        isLockedRef.current = true;
+        onLocked?.(best.label);
+      }
     },
-    [],
+    [onLocked],
   );
 
   const frameOutput = useFrameOutput({
@@ -103,11 +141,7 @@ export function usePokemonRecognition() {
           });
 
           if (result == null) {
-            runOnJS(updateDetections)(
-              [],
-              "Invalid output format",
-              modelInfo,
-            );
+            runOnJS(updateDetections)([], "Invalid output format", modelInfo);
             return;
           }
 
@@ -142,6 +176,7 @@ export function usePokemonRecognition() {
     device,
     frameOutput,
     hasPermission,
+    lock,
     modelInfo,
     plugin,
     requestPermission,

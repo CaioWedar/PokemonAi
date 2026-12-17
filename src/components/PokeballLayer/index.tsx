@@ -1,4 +1,4 @@
-import PokeballPokemonBackground from "@Assets/images/svg/PokeballPokemonBackground";
+import PokeballPokemonBackground from "@Components/icons/PokeballPokemonBackground";
 import { POKEBALL_VISIBILITY_DURATION } from "@Constants/animation";
 import { useWindowDimensions } from "react-native";
 import Animated, {

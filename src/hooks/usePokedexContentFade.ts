@@ -35,32 +35,38 @@ export function usePokedexContentFade({
     (options?: FadeInOptions) => {
       const onFinished = options?.onFinished;
 
-      contentOpacity.value = withDelay(
-        POKEDEX_ENTRY_DELAY,
-        withTiming(1, { duration: POKEDEX_ENTRY_DURATION }, (finished) => {
-          if (finished && onFinished) {
-            runOnJS(onFinished)();
-          }
-        }),
+      contentOpacity.set(
+        withDelay(
+          POKEDEX_ENTRY_DELAY,
+          withTiming(1, { duration: POKEDEX_ENTRY_DURATION }, (finished) => {
+            if (finished && onFinished) {
+              runOnJS(onFinished)();
+            }
+          }),
+        ),
       );
-      contentTranslateY.value = withDelay(
-        POKEDEX_ENTRY_DELAY,
-        withTiming(0, { duration: POKEDEX_ENTRY_DURATION }),
+      contentTranslateY.set(
+        withDelay(
+          POKEDEX_ENTRY_DELAY,
+          withTiming(0, { duration: POKEDEX_ENTRY_DURATION }),
+        ),
       );
     },
     [contentOpacity, contentTranslateY],
   );
 
   const fadeOut = useCallback(() => {
-    contentOpacity.value = withTiming(0, { duration: POKEDEX_EXIT_DURATION });
-    contentTranslateY.value = withTiming(24, {
-      duration: POKEDEX_EXIT_DURATION,
-    });
+    contentOpacity.set(withTiming(0, { duration: POKEDEX_EXIT_DURATION }));
+    contentTranslateY.set(
+      withTiming(24, {
+        duration: POKEDEX_EXIT_DURATION,
+      }),
+    );
   }, [contentOpacity, contentTranslateY]);
 
   const showImmediately = useCallback(() => {
-    contentOpacity.value = 1;
-    contentTranslateY.value = 0;
+    contentOpacity.set(1);
+    contentTranslateY.set(0);
   }, [contentOpacity, contentTranslateY]);
 
   return {

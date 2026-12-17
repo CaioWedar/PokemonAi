@@ -1,51 +1,50 @@
-import DescriptionBox from "@Components/DescriptionBox";
-import EvolutionLine from "@Components/EvolutionLine";
-import PokemonImageCard from "@Components/PokemonImageCard";
-import PokemonStats from "@Components/PokemonStats";
+import EmptyState from "@Components/EmptyState";
+import MetricTile from "@Components/MetricTile";
+import Panel from "@Components/Panel";
+import PixelText from "@Components/PixelText";
+import Skeleton from "@Components/Skeleton";
+import TypeBadge from "@Components/TypeBadge";
 import {
   getGen5AnimatedSpriteUrl,
-  getPokemonApiUrl,
-  getPokemonSpeciesApiUrl,
-  getTypeBadgeUrl,
+  UNKNOWN_POKEMON_SPRITE_URL,
 } from "@Constants/pokeApi";
-import theme, { getPokemonTypeColor } from "@Style/theme";
-import { Image } from "expo-image";
+import { POKEDEX_LIST } from "@Constants/pokemon";
+import { usePokemonDetails } from "@Hooks/usePokemonDetails";
+import { useRecognizedPokemon } from "@Providers/recognizedPokemon";
+import { formatDate } from "@Utils/formatDate";
+import DetailsHero from "@Screens/pokemonDetails/components/DetailsHero";
+import EvolutionLine from "@Screens/pokemonDetails/components/EvolutionLine";
+import PokemonStats from "@Screens/pokemonDetails/components/PokemonStats";
+import theme, { getPokemonTypeColor, getTypeTextColor } from "@Style/theme";
+import { useAudioPlayer } from "expo-audio";
 import { useLocalSearchParams } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
-import { View } from "react-native";
+import { useCallback, useMemo } from "react";
+import { Text, View } from "react-native";
 import Animated from "react-native-reanimated";
-
-import { EvolutionChainResponse } from "@Types/evolution";
-import { PokemonApiTypeSlot, PokemonTypeBadge } from "@Types/pokemonType";
-import { PokemonApiStat } from "@Types/stats";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
 import styles from "./styles";
 import { usePokemonDetailsTransition } from "./usePokemonDetailsTransition";
 
-function parseTypeIdFromUrl(url: string): number | null {
-  const match = url.match(/\/type\/(\d+)\/?$/);
-  if (!match) {
-    return null;
-  }
-
-  const id = Number(match[1]);
-  return Number.isFinite(id) && id > 0 ? id : null;
+function DetailsSkeleton() {
+  return (
+    <View style={styles.skeletonBody}>
+      <View style={styles.skeletonRow}>
+        <Skeleton shape="line" width={88} height={26} />
+        <Skeleton shape="line" width={88} height={26} />
+      </View>
+      <View style={styles.skeletonRow}>
+        <Skeleton shape="block" width="31%" height={64} />
+        <Skeleton shape="block" width="31%" height={64} />
+        <Skeleton shape="block" width="31%" height={64} />
+      </View>
+      <Skeleton shape="block" height={96} />
+      <Skeleton shape="block" height={200} />
+    </View>
+  );
 }
 
-function mapPokemonTypes(apiTypes: PokemonApiTypeSlot[]): PokemonTypeBadge[] {
-  return [...apiTypes]
-    .sort((a, b) => a.slot - b.slot)
-    .flatMap((item) => {
-      const id = parseTypeIdFromUrl(item.type.url);
-      if (!id) {
-        return [];
-      }
-
-      return [{ id, name: item.type.name }];
-    });
-}
-
-const PokemonDetails = () => {
+function PokemonDetails() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ id?: string }>();
   const pokeApiId = useMemo(() => {
@@ -54,149 +53,145 @@ const PokemonDetails = () => {
     return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
   }, [params.id]);
 
-  const { animatedContentStyle } = usePokemonDetailsTransition();
-  const [evolution, setEvolution] = useState<EvolutionChainResponse | null>(
-    null,
-  );
-  const [description, setDescription] = useState("");
-  const [apiStats, setApiStats] = useState<PokemonApiStat[]>([]);
-  const [types, setTypes] = useState<PokemonTypeBadge[]>([]);
+  const { pokedexList, getCapture } = useRecognizedPokemon();
+  const entry = pokedexList.find((pokemon) => pokemon.pokeApiId === pokeApiId);
+  const isLocked = entry != null && !entry.isPokemonKnown;
+  const name =
+    entry?.name ??
+    POKEDEX_LIST.find((pokemon) => pokemon.pokeApiId === pokeApiId)?.name ??
+    "";
 
-  const pokemonImageUrl = pokeApiId ? getGen5AnimatedSpriteUrl(pokeApiId) : "";
+  const { animatedContentStyle, handleReturnToHome } =
+    usePokemonDetailsTransition();
+  const { status, details, retry } = usePokemonDetails(pokeApiId, !isLocked);
 
-  const accentColor =
-    getPokemonTypeColor(types[0]?.name) ?? theme.colors.border.primary;
+  const cryPlayer = useAudioPlayer(details?.cryUrl ?? null);
+  const handlePlayCry = useCallback(() => {
+    cryPlayer.seekTo(0);
+    cryPlayer.play();
+  }, [cryPlayer]);
 
-  const hasDescription = Boolean(description);
-  const hasEvolution = Boolean(evolution && pokeApiId);
-  const hasStats = apiStats.length > 0;
-  const hasInfoPanel = hasDescription || hasEvolution || hasStats;
+  const mainType = details?.types[0]?.name;
+  const heroColor = isLocked
+    ? theme.color.text.muted
+    : (getPokemonTypeColor(mainType) ?? theme.color.surface.selected);
+  const heroForeground =
+    isLocked || mainType ? getTypeTextColor(mainType) : theme.color.ink;
 
-  const scrollContentStyle = useMemo(
-    () => [
-      styles.scrollContent,
-      { paddingBottom: Math.max(insets.bottom, theme.spacing.xxxl) },
-    ],
-    [insets.bottom],
-  );
+  if (pokeApiId == null) {
+    return (
+      <View style={styles.centered}>
+        <EmptyState
+          title="Not found"
+          body="This Pokémon isn't in the Pokédex."
+          actionTitle="Go back"
+          onAction={handleReturnToHome}
+        />
+      </View>
+    );
+  }
 
-  useEffect(() => {
-    if (!pokeApiId) {
-      setEvolution(null);
-      setDescription("");
-      setApiStats([]);
-      setTypes([]);
-      return;
-    }
-
-    let cancelled = false;
-
-    async function loadDetails() {
-      try {
-        const [speciesResponse, pokemonResponse] = await Promise.all([
-          fetch(getPokemonSpeciesApiUrl(pokeApiId!)),
-          fetch(getPokemonApiUrl(pokeApiId!)),
-        ]);
-        const species = await speciesResponse.json();
-        const pokemon = await pokemonResponse.json();
-
-        if (cancelled) {
-          return;
-        }
-
-        const englishEntries = (species.flavor_text_entries ?? []).filter(
-          (entry: { language: { name: string }; flavor_text: string }) =>
-            entry.language.name === "en",
-        );
-        const latestEntry = englishEntries[englishEntries.length - 1];
-        setDescription(
-          latestEntry?.flavor_text?.replace(/[\f\n\r]+/g, " ").trim() ?? "",
-        );
-        setApiStats((pokemon.stats ?? []) as PokemonApiStat[]);
-        setTypes(
-          mapPokemonTypes((pokemon.types ?? []) as PokemonApiTypeSlot[]),
-        );
-
-        const evolutionResponse = await fetch(species.evolution_chain.url);
-        const evolutionData =
-          (await evolutionResponse.json()) as EvolutionChainResponse;
-
-        if (!cancelled) {
-          setEvolution(evolutionData);
-        }
-      } catch (error) {
-        console.error("Failed to load Pokémon details:", error);
-        if (!cancelled) {
-          setEvolution(null);
-          setDescription("");
-          setApiStats([]);
-          setTypes([]);
-        }
-      }
-    }
-
-    loadDetails();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [pokeApiId]);
+  const ability = details?.abilities.find((item) => !item.isHidden);
+  const capturedAt = getCapture(pokeApiId)?.capturedAt;
 
   return (
     <View style={styles.container}>
       <Animated.ScrollView
         style={[styles.scroll, animatedContentStyle]}
-        contentContainerStyle={scrollContentStyle}
+        contentContainerStyle={{
+          paddingBottom: insets.bottom + theme.space[8],
+        }}
         showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
       >
-        {pokeApiId ? (
-          <PokemonImageCard
-            imageUrl={pokemonImageUrl}
-            isPokemonKnown
-            customSize={styles.pokemonSprite}
+        <DetailsHero
+          pokeApiId={pokeApiId}
+          name={isLocked ? "???" : name}
+          genus={details?.genus}
+          spriteUrl={
+            isLocked
+              ? UNKNOWN_POKEMON_SPRITE_URL
+              : getGen5AnimatedSpriteUrl(pokeApiId)
+          }
+          isKnown={!isLocked}
+          backgroundColor={heroColor}
+          foregroundColor={heroForeground}
+          onBack={handleReturnToHome}
+          onPlayCry={details?.cryUrl ? handlePlayCry : undefined}
+        />
+
+        {isLocked ? (
+          <EmptyState
+            title="Locked entry"
+            body="Find this Pokémon with the camera to unlock its entry."
           />
         ) : null}
-        {types.length > 0 ? (
-          <View style={styles.typesRow}>
-            {types.map((type) => (
-              <Image
-                key={type.id}
-                source={{ uri: getTypeBadgeUrl(type.id) }}
-                style={styles.typeBadge}
-                contentFit="contain"
-                accessibilityLabel={type.name}
-              />
-            ))}
-          </View>
+
+        {status === "loading" ? <DetailsSkeleton /> : null}
+
+        {status === "error" ? (
+          <EmptyState
+            title="Couldn't load"
+            body="Couldn't load this Pokémon. Check your connection and try again."
+            actionTitle="Try again"
+            onAction={retry}
+          />
         ) : null}
-        {hasInfoPanel ? (
-          <View style={[styles.infoPanel, { borderColor: accentColor }]}>
-            {hasDescription ? (
-              <DescriptionBox description={description} />
-            ) : null}
-            {hasDescription && hasEvolution ? (
-              <View
-                style={[styles.separator, { backgroundColor: accentColor }]}
+
+        {details ? (
+          <View style={styles.body}>
+            <View style={styles.typesRow}>
+              {details.types.map((type) => (
+                <TypeBadge key={type.id} type={type.name} />
+              ))}
+            </View>
+
+            <View style={styles.metrics}>
+              <MetricTile
+                label="Height"
+                value={`${details.heightMeters.toFixed(1)} m`}
               />
-            ) : null}
-            {hasEvolution && pokeApiId ? (
-              <EvolutionLine
-                evolution={evolution!}
-                currentPokemonId={pokeApiId}
+              <MetricTile
+                label="Weight"
+                value={`${details.weightKg.toFixed(1)} kg`}
               />
+              <MetricTile label="Ability" value={ability?.name ?? "—"} />
+            </View>
+
+            {details.description ? (
+              <Text style={styles.description}>{details.description}</Text>
             ) : null}
-            {(hasDescription || hasEvolution) && hasStats ? (
-              <View
-                style={[styles.separator, { backgroundColor: accentColor }]}
-              />
+
+            {details.evolution ? (
+              <Panel outlineColor={heroColor}>
+                <PixelText variant="title">Evolution</PixelText>
+                <EvolutionLine
+                  evolution={details.evolution}
+                  currentPokemonId={pokeApiId}
+                  color={heroColor}
+                />
+              </Panel>
             ) : null}
-            {hasStats ? <PokemonStats apiStats={apiStats} /> : null}
+
+            <Panel outlineColor={heroColor}>
+              <PixelText variant="title">Base stats</PixelText>
+              <PokemonStats apiStats={details.stats} />
+            </Panel>
+
+            {entry?.isDiscovered ? (
+              <Panel outlineColor={heroColor} dashed>
+                <PixelText variant="title">Your capture</PixelText>
+                <Text style={styles.captureText}>
+                  {capturedAt
+                    ? `You discovered ${name} with the camera on ${formatDate(capturedAt)}.`
+                    : `You discovered ${name} with the camera.`}
+                </Text>
+              </Panel>
+            ) : null}
           </View>
         ) : null}
       </Animated.ScrollView>
     </View>
   );
-};
+}
 
 export default PokemonDetails;

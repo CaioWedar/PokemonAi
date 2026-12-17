@@ -5,8 +5,8 @@ const styles = StyleSheet.create({
   container: {
     width: 140,
     height: 140,
-    borderRadius: theme.radii.lg,
-    borderColor: theme.colors.border.primary,
+    borderRadius: theme.radius.xl,
+    borderColor: theme.color.brand.red,
     justifyContent: "center",
     alignItems: "center",
   },

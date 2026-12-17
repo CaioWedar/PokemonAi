@@ -1,10 +1,13 @@
 import theme from "@Style/theme";
 import { StyleSheet } from "react-native";
 
+export const HEADER_LOGO_HEIGHT = 48;
+export const HEADER_CONTENT_HEIGHT = HEADER_LOGO_HEIGHT + theme.space[3];
+
 const styles = StyleSheet.create({
   container: {
     width: "100%",
-    backgroundColor: theme.colors.background.primary,
+    backgroundColor: theme.color.surface.base,
     position: "absolute",
     top: 0,
     left: 0,
@@ -12,34 +15,8 @@ const styles = StyleSheet.create({
     zIndex: 2,
     alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: theme.spacing.screen,
-    paddingBottom: theme.spacing.xxl,
-  },
-  logo: {
-    width: 200,
-    height: 50,
-  },
-  backButton: {
-    position: "absolute",
-    left: theme.spacing.xl,
-    width: 44,
-    height: 44,
-    alignItems: "center",
-    justifyContent: "center",
-    zIndex: 1,
-  },
-  cameraButton: {
-    position: "absolute",
-    right: theme.spacing.xl,
-    width: 44,
-    height: 44,
-    alignItems: "center",
-    justifyContent: "center",
-    zIndex: 1,
-  },
-  cameraIcon: {
-    width: 36,
-    height: 36,
+    paddingHorizontal: theme.space[6],
+    paddingBottom: theme.space[3],
   },
 });
 

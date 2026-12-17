@@ -1,43 +1,54 @@
-const colors = {
+// Mirrors the Figma variables (docs/design-system.md). The only file allowed
+// to contain raw color values.
+import type { TextStyle } from "react-native";
+
+const color = {
   brand: {
-    pokemonYellow: "#FFCB05",
-    pokemonBlue: "#2A75BB",
-    pokedexRed: "#E3350D",
-    pokedexDarkRed: "#B22222",
+    red: "#E3350D",
+    redDark: "#B22222",
+    yellow: "#FFCB05",
+    blue: "#2A75BB",
   },
-  background: {
-    primary: "#FFFFFF",
-    dark: "#000000",
-    elevatedDark: "#121212",
-    overlay: "rgba(0,0,0,0.75)",
-    overlaySoft: "rgba(0,0,0,0.5)",
+  ink: "#1F1F1F",
+  transparent: "transparent",
+  surface: {
+    base: "#FFFFFF",
+    muted: "#F5F5F5",
+    selected: "#EEEEEE",
+  },
+  border: {
+    subtle: "#E0E0E0",
   },
   text: {
     primary: "#1F1F1F",
+    secondary: "#5F5F5F",
+    muted: "#8A8A8A",
     inverse: "#FFFFFF",
-    muted: "#888888",
-    subtle: "#AAAAAA",
-    disabled: "#808080",
+  },
+  status: {
+    success: "#4CAF50",
+    warning: "#F5A623",
     danger: "#E3350D",
   },
-  border: {
-    primary: "#E3350D",
-    dark: "#B22222",
-    muted: "rgba(255,255,255,0.3)",
+  overlay: {
+    strong: "rgba(0,0,0,0.75)",
+    soft: "rgba(0,0,0,0.5)",
   },
-  state: {
-    selected: "#D9D9D9",
-    unknown: "#808080",
-    danger: "#E3350D",
-  },
-  statBar: {
+  stat: {
     veryLow: "#E3350D",
     belowAverage: "#F5A623",
     good: "#4CAF50",
     excellent: "#2A75BB",
     legendary: "#9B59B6",
   },
-  pokemonType: {
+  camera: {
+    background: "#000000",
+    panel: "#121212",
+    textSubtle: "#AAAAAA",
+    borderMuted: "rgba(255,255,255,0.3)",
+    detectionLabel: "rgba(227,53,13,0.9)",
+  },
+  type: {
     normal: "#A8A878",
     fighting: "#C03028",
     flying: "#A890F0",
@@ -59,64 +70,102 @@ const colors = {
   },
 } as const;
 
-const fonts = {
-  family: {
-    regular: "System",
-    heading: "System",
-  },
-  size: {
-    xs: 11,
-    sm: 12,
-    md: 14,
-    lg: 16,
-    xl: 18,
-    xxl: 22,
-  },
-  weight: {
-    regular: "400",
-    semiBold: "600",
-    bold: "700",
+const space = {
+  1: 4,
+  2: 8,
+  3: 12,
+  4: 16,
+  5: 20,
+  6: 24,
+  8: 32,
+} as const;
+
+const radius = {
+  sm: 4,
+  md: 8,
+  lg: 12,
+  xl: 16,
+  pill: 999,
+} as const;
+
+const border = {
+  width: {
+    thin: 1.5,
+    default: 2.5,
+    thick: 3.5,
   },
 } as const;
 
-const spacing = {
-  xs: 2,
-  sm: 4,
-  md: 6,
-  lg: 8,
-  xl: 10,
-  xxl: 12,
-  xxxl: 16,
-  huge: 20,
-  screen: 24,
-  cardHorizontal: 32,
-  gigantic: 130,
+const motion = {
+  fast: 220,
+  base: 450,
+  slow: 600,
+  transition: 900,
 } as const;
 
-const radii = {
-  sm: 4,
-  md: 12,
-  lg: 16,
-  xl: 20,
-  pill: 24,
+const fontFamily = {
+  pixel: "PressStart2P_400Regular",
+  system: undefined, // platform default (Roboto / SF Pro)
+} as const;
+
+function textStyle(
+  family: string | undefined,
+  fontSize: number,
+  lineHeight: number,
+  fontWeight: TextStyle["fontWeight"],
+): TextStyle {
+  return { fontFamily: family, fontSize, lineHeight, fontWeight };
+}
+
+const typography = {
+  family: fontFamily,
+  pixel: {
+    display: textStyle(fontFamily.pixel, 16, 24, "400"),
+    title: textStyle(fontFamily.pixel, 12, 18, "400"),
+    number: textStyle(fontFamily.pixel, 10, 14, "400"),
+  },
+  system: {
+    heading: textStyle(fontFamily.system, 20, 26, "700"),
+    body: textStyle(fontFamily.system, 16, 22, "400"),
+    label: textStyle(fontFamily.system, 14, 18, "600"),
+    caption: textStyle(fontFamily.system, 12, 16, "400"),
+  },
 } as const;
 
 const theme = {
-  colors,
-  fonts,
-  spacing,
-  radii,
+  color,
+  space,
+  radius,
+  border,
+  motion,
+  typography,
 } as const;
 
-export type PokemonTypeName = keyof typeof colors.pokemonType;
+export type PokemonTypeName = keyof typeof color.type;
+
+const LIGHT_TYPES: readonly PokemonTypeName[] = [
+  "electric",
+  "ice",
+  "ground",
+  "steel",
+  "normal",
+  "fairy",
+];
+
+function toTypeName(typeName?: string): PokemonTypeName | null {
+  if (!typeName) return null;
+  const key = typeName.toLowerCase();
+  return key in color.type ? (key as PokemonTypeName) : null;
+}
 
 export function getPokemonTypeColor(typeName?: string): string | null {
-  if (!typeName) {
-    return null;
-  }
+  const key = toTypeName(typeName);
+  return key ? color.type[key] : null;
+}
 
-  const key = typeName.toLowerCase() as PokemonTypeName;
-  return colors.pokemonType[key] ?? null;
+export function getTypeTextColor(typeName?: string): string {
+  const key = toTypeName(typeName);
+  return key && LIGHT_TYPES.includes(key) ? color.ink : color.text.inverse;
 }
 
 export default theme;

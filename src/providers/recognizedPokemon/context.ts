@@ -1,11 +1,14 @@
 import type { PokedexPokemon } from "@Constants/pokemon";
+import type { Capture } from "@Types/capture";
 import { createContext, useContext } from "react";
 
 export type RecognizedPokemonContextValue = {
   pokedexList: PokedexPokemon[];
+  captures: Capture[];
   isReady: boolean;
   markPokemonRecognized: (pokeApiId: number) => Promise<void>;
   isPokemonKnown: (pokeApiId: number) => boolean;
+  getCapture: (pokeApiId: number) => Capture | undefined;
 };
 
 export const RecognizedPokemonContext =

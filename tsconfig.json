@@ -11,7 +11,8 @@
       "@Style/*": ["./src/style/*"],
       "@Constants/*": ["./src/constants/*"],
       "@Assets/*": ["./assets/*"],
-      "@Types/*": ["./src/types/*"]
+      "@Types/*": ["./src/types/*"],
+      "@Utils/*": ["./src/utils/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
