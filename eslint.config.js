@@ -28,7 +28,6 @@ module.exports = defineConfig([
     },
   },
   {
-    // The theme is the single place where raw colors are allowed.
     files: ["src/style/**"],
     rules: { "react-native/no-color-literals": "off" },
   },

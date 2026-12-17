@@ -1,5 +1,5 @@
 export type Capture = {
   pokeApiId: number;
-  /** ISO date. Null for captures made before dates were stored. */
+  // Null for captures saved before dates were stored.
   capturedAt: string | null;
 };

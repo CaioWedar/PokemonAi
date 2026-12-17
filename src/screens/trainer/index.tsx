@@ -22,11 +22,7 @@ import { ScrollView, View } from "react-native";
 
 import styles from "./styles";
 
-/**
- * The name/partner onboarding is parked until the profile flow is refined.
- * While off, the tab shows a demo trainer card with the real captures.
- * Flip to true to bring the onboarding back (component and storage are kept).
- */
+// Onboarding is parked; the tab shows a demo trainer with the real captures.
 const IS_ONBOARDING_ENABLED = false;
 
 const DEMO_TRAINER: TrainerProfile = {

@@ -25,7 +25,6 @@ export function starPoints(size: number): string {
   }).join(" ");
 }
 
-// Stars sit on an arc above the ball; the center one is larger and higher.
 export const STARS = [
   { angle: -38, distance: 182, size: 34, tilt: -18, delay: 150 },
   { angle: 0, distance: 196, size: 48, tilt: 0, delay: 0 },

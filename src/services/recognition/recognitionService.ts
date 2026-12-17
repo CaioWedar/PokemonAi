@@ -1,4 +1,4 @@
-/** Labels in the same order as data.yaml (nc: 5). */
+// Same order as data.yaml.
 const POKEMON_LABELS: string[] = [
   "Eevee",
   "Gengar",
